@@ -45,9 +45,19 @@ def make_tools(client: Client, cache: dict) -> list:
     async def search_pages(cql: str, limit: int = 25) -> str:
         """Search Confluence with CQL(confluence query language) and load every matching page for extraction.
         Returns page id, title, url and headings for each page. """
-        data = _payload(await client.call_tool(
-            "searchConfluence", {"cloudId": CLOUD_ID, "cql": cql, "limit": limit}))
-        ids = [r["content"]["id"] for r in data.get("results", []) if r.get("content")]
+        raw = await client.call_tool(
+            "searchConfluence", {"cloudId": CLOUD_ID, "cql": cql, "limit": limit})
+        data = _payload(raw)
+        results = data.get("results") or []
+        print(f"[atlassian] search: keys={list(data.keys())} | n={len(results)} "
+              f"| first={str(results[:1])[:300]}")
+        if not data:   # payload not under "data" -> show the raw response
+            print(f"[atlassian] raw search response: {str(raw.content[0].text)[:500] if raw.content else None}")
+        ids = []
+        for r in results:
+            pid = (r.get("content") or r).get("id")   # old shape: r.content.id, new shape: r.id
+            if pid and str(pid) not in ids:
+                ids.append(str(pid))
         pages = [json.loads(await read_page.ainvoke({"page_id": pid})) for pid in ids]
         return json.dumps(pages, ensure_ascii=False)
 
@@ -57,7 +67,7 @@ def make_tools(client: Client, cache: dict) -> list:
         The full text is saved automatically for fact extraction."""
         data = _payload(await client.call_tool(
             "getConfluenceContent",
-            {"cloudId": CLOUD_ID, "content_id": page_id, "detail": "full", "content_format": "markdown"}))
+            {"cloudId": CLOUD_ID, "contentId": page_id, "detail": "full", "content_format": "markdown"}))
         body = data.get("body", {}).get("value", "")
         title = data.get("title")
         url = f"{WIKI}/pages/viewpage.action?pageId={page_id}"
