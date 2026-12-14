@@ -1,0 +1,1 @@
+- Uses llama‑index and Langchain frameworks for building RAG solutions. [2]

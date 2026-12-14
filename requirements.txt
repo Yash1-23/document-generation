@@ -1,0 +1,14 @@
+python-dotenv
+fastmcp
+langchain-core
+langchain
+langgraph
+pydantic
+langchain-groq
+streamlit
+starlette
+langchain-google-genai
+qdrant-client[fastembed]
+pymupdf
+python-docx
+langsmith

@@ -1,0 +1,36 @@
+[project]
+name = "document-generation"
+version = "0.1.0"
+description = "Multi-agent technical document generation over A2A and MCP"
+readme = "README.md"
+authors = [
+    { name = "Yash1-23", email = "yashwanthsinghgarandal@gmail.com" }
+]
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "a2a-sdk[http-server]>=1.3.1",
+    "fastmcp>=4.2.3",
+    "httpx>=0.28.1",
+    "langchain>=1.5.2",
+    "langchain-core>=1.8.4",
+    "langchain-google-genai>=4.5.3",
+    "langchain-groq>=1.2.1",
+    "langgraph>=1.2.24",
+    "langsmith>=0.15.1",
+    "pydantic>=2.14.3",
+    "pymupdf>=2.2",
+    "python-docx>=1.2.0",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.3",
+    "qdrant-client[fastembed]>=1.20.0",
+    "starlette>=1.10.0",
+    "streamlit>=1.67.0",
+    "uvicorn>=0.54.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.20,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "docgen"

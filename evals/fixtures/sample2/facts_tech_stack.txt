@@ -1,0 +1,7 @@
+- The repository is primarily written in Python. [2]
+- FastAPI is used as the web framework. [1]
+- LangGraph is used for orchestration. [1]
+- PostgreSQL with SQLAlchemy ORM is used for the database. [1]
+- ChromaDB and sentence‑transformers (all‑MiniLM‑L6‑v2) provide vector store and embeddings. [1]
+- Groq (llama‑3.3‑70b‑versatile) is the LLM provider. [1]
+- An OCR processing agent is included, though the specific library is not listed. [1]

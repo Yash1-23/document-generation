@@ -1,0 +1,57 @@
+version: 1
+title: Technical Project Document Generation
+
+sections:
+  - id: 1
+    name: Purpose
+    instruction: >
+      Explain what the project does, the problem it solves and who uses it,
+      in 1-2 paragraphs, citing sources.
+    agents: [atlassian, jira, github, documents]
+
+  - id: 2
+    name: Key Features
+    instruction: >
+      List the main features as bullet points, each with a one-line description.
+      Include only features confirmed by a source.
+    agents: [atlassian, jira, github, documents]
+
+  - id: 3
+    name: Architecture
+    instruction: >
+      Describe the main components (UI, backend, data, infrastructure),
+      how they connect and how data flows between them. Cite the
+      Confluence pages or documents each part comes from.
+    agents: [atlassian, github, documents]
+
+  - id: 4
+    name: Tech Stack
+    instruction: >
+      List the languages, frameworks, database, infrastructure and CI/CD
+      tools in a table (layer, technology, source). Use the repository's
+      dependency files as the main evidence.
+    agents: [github, atlassian, documents]
+
+  - id: 5
+    name: API Reference
+    instruction: >
+      List the API endpoints in a table (method, path, purpose). Use the
+      OpenAPI spec if one exists; otherwise use the API contract pages and
+      tickets. Note any endpoint mentioned in one source but missing from another.
+    agents: [atlassian, github, jira, documents]
+
+  - id: 6
+    name: Use Cases and Test Cases
+    instruction: >
+      Describe the main use cases, then list the test cases that cover them
+      in a table (test ID, title, use case covered, status). Flag any use
+      case with no test case.
+    agents: [atlassian, testrail, jira]
+
+  - id: 7
+    name: References
+    instruction: >
+      List all source links: Git repository, API spec, Confluence pages,
+      Jira tickets, TestRail suites and uploaded files with page numbers.
+      No summary text.
+    agents: [atlassian, github, testrail, jira, documents]

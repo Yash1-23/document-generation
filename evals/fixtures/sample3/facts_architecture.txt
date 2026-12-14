@@ -1,0 +1,1 @@
+- RAG systems consist of a retrieval module and an LLM‑based generation module that supplies knowledge from a reference textual database; Ragas evaluates these components. [3]

@@ -1,0 +1,10 @@
+- description: Documents agent 
+  vars:
+    query: "Generate technical documentation"
+    context: file://fixtures/agents/documents/context.txt
+    findings: file://fixtures/agents/documents/findings.txt
+  assert:
+    - type: context-recall
+      value: "TODO: one specific step or rule from the runbook PDF"
+    - type: javascript
+      value: "/page\\s*\\d+/i.test(output)"   # findings must cite page numbers

@@ -1,0 +1,10 @@
+- description: Atlassian agent - QuickBite v2.4 Confluence pages
+  vars:
+    query: "Generate technical documentation for QuickBite v2.4 release"
+    context: file://fixtures/agents/atlassian/context.txt
+    findings: file://fixtures/agents/atlassian/findings.txt
+  assert:
+    - type: context-recall
+      value: "TODO: one key fact from the QuickBite v2.4 Release page, e.g. its stated purpose"
+    - type: context-recall
+      value: "TODO: one key feature listed on a Confluence page"

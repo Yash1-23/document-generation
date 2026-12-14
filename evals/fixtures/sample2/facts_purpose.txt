@@ -1,0 +1,1 @@
+- ClaimFlow is an AI‑powered expense claims platform that automates receipt OCR, fraud detection, policy validation, and approval recommendations while keeping final decisions under deterministic business rules and human approval for auditability. [1]

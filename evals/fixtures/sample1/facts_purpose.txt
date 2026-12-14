@@ -1,0 +1,3 @@
+- The primary action color brand.orange.500 (#FC8019) is exclusively used for the 'Proceed to Pay' and 'Place Order' buttons. [1]
+- The status.error.600 color (#E23744) is used for safety and error states, such as banners indicating a restaurant stopped accepting orders and invalid coupon messages. [1]
+- Epic (In Progress, Medium): QuickBite v2.4 aims to improve checkout reliability and introduce live order tracking for the Bengaluru market. [3]

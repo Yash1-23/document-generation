@@ -1,0 +1,8 @@
+- ClaimFlow uses multi‑agent orchestration via a LangGraph pipeline handling fraud, policy RAG, approval, and save steps. [1]
+- Policy RAG employs ChromaDB and sentence‑transformers to semantically search enterprise policy PDFs and extract facts as structured JSON for deterministic verdicts. [1]
+- OCR receipt processing includes image‑tamper detection to extract merchant, amount, and date. [1]
+- A rule engine provides fast deterministic pre‑checks with BLOCK, HIGH, and WARNING severities. [1]
+- Fraud detection scores claims and persists alerts. [1]
+- Human‑in‑the‑loop manager review queue shows full agent analysis and audit logging. [1]
+- Auth & audit are handled via JWT authentication and role‑based access control (employee/manager/admin). [1]
+- Analytics endpoints summarize data for employees, managers, and admins. [1]

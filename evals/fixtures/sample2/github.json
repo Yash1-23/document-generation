@@ -1,0 +1,162 @@
+{
+  "agent": "github",
+  "model": "openai/gpt-oss-120b",
+  "steps": 2,
+  "findings": [
+    {
+      "section": "Purpose",
+      "fact": "ClaimFlow is an AI‑powered expense claims platform that automates receipt OCR, fraud detection, policy validation, and approval recommendations while keeping final decisions under deterministic business rules and human approval for auditability.",
+      "source": "README.md",
+      "url": "https://github.com/Yash1-23/ClaimFlow#readme",
+      "location": null
+    },
+    {
+      "section": "Key Features",
+      "fact": "ClaimFlow uses multi‑agent orchestration via a LangGraph pipeline handling fraud, policy RAG, approval, and save steps.",
+      "source": "README.md",
+      "url": "https://github.com/Yash1-23/ClaimFlow#readme",
+      "location": null
+    },
+    {
+      "section": "Key Features",
+      "fact": "Policy RAG employs ChromaDB and sentence‑transformers to semantically search enterprise policy PDFs and extract facts as structured JSON for deterministic verdicts.",
+      "source": "README.md",
+      "url": "https://github.com/Yash1-23/ClaimFlow#readme",
+      "location": null
+    },
+    {
+      "section": "Key Features",
+      "fact": "OCR receipt processing includes image‑tamper detection to extract merchant, amount, and date.",
+      "source": "README.md",
+      "url": "https://github.com/Yash1-23/ClaimFlow#readme",
+      "location": null
+    },
+    {
+      "section": "Key Features",
+      "fact": "A rule engine provides fast deterministic pre‑checks with BLOCK, HIGH, and WARNING severities.",
+      "source": "README.md",
+      "url": "https://github.com/Yash1-23/ClaimFlow#readme",
+      "location": null
+    },
+    {
+      "section": "Key Features",
+      "fact": "Fraud detection scores claims and persists alerts.",
+      "source": "README.md",
+      "url": "https://github.com/Yash1-23/ClaimFlow#readme",
+      "location": null
+    },
+    {
+      "section": "Key Features",
+      "fact": "Human‑in‑the‑loop manager review queue shows full agent analysis and audit logging.",
+      "source": "README.md",
+      "url": "https://github.com/Yash1-23/ClaimFlow#readme",
+      "location": null
+    },
+    {
+      "section": "Key Features",
+      "fact": "Auth & audit are handled via JWT authentication and role‑based access control (employee/manager/admin).",
+      "source": "README.md",
+      "url": "https://github.com/Yash1-23/ClaimFlow#readme",
+      "location": null
+    },
+    {
+      "section": "Key Features",
+      "fact": "Analytics endpoints summarize data for employees, managers, and admins.",
+      "source": "README.md",
+      "url": "https://github.com/Yash1-23/ClaimFlow#readme",
+      "location": null
+    },
+    {
+      "section": "Architecture",
+      "fact": "The system receives a claim via FastAPI (JWT + RBAC), then an OCR agent extracts receipt data, followed by a deterministic rule engine performing BLOCK‑level checks.",
+      "source": "README.md",
+      "url": "https://github.com/Yash1-23/ClaimFlow#readme",
+      "location": null
+    },
+    {
+      "section": "Architecture",
+      "fact": "A LangGraph pipeline runs sequential agents: fraud detection → policy RAG → approval recommendation → persistence.",
+      "source": "README.md",
+      "url": "https://github.com/Yash1-23/ClaimFlow#readme",
+      "location": null
+    },
+    {
+      "section": "Architecture",
+      "fact": "Results are stored in PostgreSQL; claims enter a manager review queue with risk scores, policy verdicts, and recommendations.",
+      "source": "README.md",
+      "url": "https://github.com/Yash1-23/ClaimFlow#readme",
+      "location": null
+    },
+    {
+      "section": "Use Cases and Test Cases",
+      "fact": "Organizations use ClaimFlow to streamline employee expense reimbursements, improve policy compliance, detect fraud, and maintain auditability while reducing manual effort.",
+      "source": "README.md",
+      "url": "https://github.com/Yash1-23/ClaimFlow#readme",
+      "location": null
+    },
+    {
+      "section": "Tech Stack",
+      "fact": "The repository is primarily written in Python.",
+      "source": "Repository metadata",
+      "url": "https://github.com/Yash1-23/Claimflow",
+      "location": null
+    },
+    {
+      "section": "Tech Stack",
+      "fact": "FastAPI is used as the web framework.",
+      "source": "README.md",
+      "url": "https://github.com/Yash1-23/ClaimFlow#readme",
+      "location": null
+    },
+    {
+      "section": "Tech Stack",
+      "fact": "LangGraph is used for orchestration.",
+      "source": "README.md",
+      "url": "https://github.com/Yash1-23/ClaimFlow#readme",
+      "location": null
+    },
+    {
+      "section": "Tech Stack",
+      "fact": "PostgreSQL with SQLAlchemy ORM is used for the database.",
+      "source": "README.md",
+      "url": "https://github.com/Yash1-23/ClaimFlow#readme",
+      "location": null
+    },
+    {
+      "section": "Tech Stack",
+      "fact": "ChromaDB and sentence‑transformers (all‑MiniLM‑L6‑v2) provide vector store and embeddings.",
+      "source": "README.md",
+      "url": "https://github.com/Yash1-23/ClaimFlow#readme",
+      "location": null
+    },
+    {
+      "section": "Tech Stack",
+      "fact": "Groq (llama‑3.3‑70b‑versatile) is the LLM provider.",
+      "source": "README.md",
+      "url": "https://github.com/Yash1-23/ClaimFlow#readme",
+      "location": null
+    },
+    {
+      "section": "Tech Stack",
+      "fact": "An OCR processing agent is included, though the specific library is not listed.",
+      "source": "README.md",
+      "url": "https://github.com/Yash1-23/ClaimFlow#readme",
+      "location": null
+    },
+    {
+      "section": "References",
+      "fact": "The repository URL is https://github.com/Yash1-23/ClaimFlow.",
+      "source": "Repository metadata",
+      "url": "https://github.com/Yash1-23/ClaimFlow",
+      "location": null
+    },
+    {
+      "section": "References",
+      "fact": "A live demo of ClaimFlow is available at https://claimflow-production-176f.up.railway.app.",
+      "source": "README.md",
+      "url": "https://claimflow-production-176f.up.railway.app",
+      "location": null
+    }
+  ],
+  "error": null
+}

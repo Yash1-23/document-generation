@@ -1,0 +1,25 @@
+
+description: Agent retrieval and faithfulness eval
+
+providers:
+  - id: echo
+
+prompts:
+  - "{{findings}}"
+
+defaultTest:
+  options:
+    provider: 
+      text : google:gemini-3.5-flash-lite
+      embedding: google:embedding:gemini-embedding-001
+    
+  assert:
+    - type: context-relevance
+      threshold: 0.2
+    - type: context-faithfulness
+      threshold: 0.8
+    - type: answer-relevance
+      threshold: 0.7
+
+tests:
+  - file://generated/*.yaml

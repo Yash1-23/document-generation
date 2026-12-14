@@ -1,0 +1,10 @@
+- description: GitHub agent 
+  vars:
+    query: "Generate technical documentation"
+    context: file://fixtures/agents/github/context.txt
+    findings: file://fixtures/agents/github/findings.txt
+  assert:
+    - type: context-recall
+      value: "TODO: the tech stack from the README (framework, language, database)"
+    - type: context-recall
+      value: "TODO: the repo URL or Swagger link (feeds the References section)"

@@ -1,0 +1,24 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+.env
+
+evals/.promptfoo/
+evals/generated/
+evals/*results*.json
+evals/fixtures/agents/*/context.txt
+evals/fixtures/agents/*/findings.txt
+
+data/.fastembed
+data/qdrant
+data/uploads
+
+output/
+*.pem

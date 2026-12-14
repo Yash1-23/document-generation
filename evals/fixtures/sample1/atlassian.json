@@ -1,0 +1,162 @@
+{
+  "agent": "atlassian",
+  "model": "qwen/qwen3.8-27b",
+  "steps": 6,
+  "findings": [
+    {
+      "section": "Key Features",
+      "fact": "The Cart & Bill Summary screen includes item steppers, a cutlery toggle, a delivery tip selector with options of ₹20, ₹30, and ₹50, and an expandable GST breakdown.",
+      "source": "UI/UX & Frontend Component Specification",
+      "url": "https://yashwanthsworkspace-38615211.atlassian.net/wiki/pages/viewpage.action?pageId=3375135",
+      "location": null
+    },
+    {
+      "section": "Key Features",
+      "fact": "The Coupon & Offer Drawer lists eligible bank and UPI offers and animates savings in green (#1BA672) when a code is applied.",
+      "source": "UI/UX & Frontend Component Specification",
+      "url": "https://yashwanthsworkspace-38615211.atlassian.net/wiki/pages/viewpage.action?pageId=3375135",
+      "location": null
+    },
+    {
+      "section": "Key Features",
+      "fact": "The Payment Method Hub displays one-tap UPI Intent apps, saved tokenized cards, and Cash on Delivery, which is disabled for orders exceeding ₹1,500.",
+      "source": "UI/UX & Frontend Component Specification",
+      "url": "https://yashwanthsworkspace-38615211.atlassian.net/wiki/pages/viewpage.action?pageId=3375135",
+      "location": null
+    },
+    {
+      "section": "Key Features",
+      "fact": "The Live Order Tracking screen features a full-bleed Mapbox view and a draggable bottom sheet that shows four live stages and a masked rider call button.",
+      "source": "UI/UX & Frontend Component Specification",
+      "url": "https://yashwanthsworkspace-38615211.atlassian.net/wiki/pages/viewpage.action?pageId=3375135",
+      "location": null
+    },
+    {
+      "section": "Architecture",
+      "fact": "Applying a coupon code triggers a POST request to the /cart/apply-promo endpoint.",
+      "source": "UI/UX & Frontend Component Specification",
+      "url": "https://yashwanthsworkspace-38615211.atlassian.net/wiki/pages/viewpage.action?pageId=3375135",
+      "location": null
+    },
+    {
+      "section": "Architecture",
+      "fact": "The Live Order Tracking bottom sheet has two defined states: 30% collapsed and 75% expanded.",
+      "source": "UI/UX & Frontend Component Specification",
+      "url": "https://yashwanthsworkspace-38615211.atlassian.net/wiki/pages/viewpage.action?pageId=3375135",
+      "location": null
+    },
+    {
+      "section": "Tech Stack",
+      "fact": "The application uses Flutter widgets for its frontend implementation, including CartSummaryScreen, PromoBottomSheet, PaymentSelectorView, and OrderTrackingMapScreen.",
+      "source": "UI/UX & Frontend Component Specification",
+      "url": "https://yashwanthsworkspace-38615211.atlassian.net/wiki/pages/viewpage.action?pageId=3375135",
+      "location": null
+    },
+    {
+      "section": "Tech Stack",
+      "fact": "Mapbox is used for the map view in the Live Order Tracking screen.",
+      "source": "UI/UX & Frontend Component Specification",
+      "url": "https://yashwanthsworkspace-38615211.atlassian.net/wiki/pages/viewpage.action?pageId=3375135",
+      "location": null
+    },
+    {
+      "section": "Tech Stack",
+      "fact": "The application supports localization in English, Hindi, and Kannada using ARB translation keys.",
+      "source": "UI/UX & Frontend Component Specification",
+      "url": "https://yashwanthsworkspace-38615211.atlassian.net/wiki/pages/viewpage.action?pageId=3375135",
+      "location": null
+    },
+    {
+      "section": "Purpose",
+      "fact": "The primary action color brand.orange.500 (#FC8019) is exclusively used for the 'Proceed to Pay' and 'Place Order' buttons.",
+      "source": "UI/UX & Frontend Component Specification",
+      "url": "https://yashwanthsworkspace-38615211.atlassian.net/wiki/pages/viewpage.action?pageId=3375135",
+      "location": null
+    },
+    {
+      "section": "Purpose",
+      "fact": "The status.error.600 color (#E23744) is used for safety and error states, such as banners indicating a restaurant stopped accepting orders and invalid coupon messages.",
+      "source": "UI/UX & Frontend Component Specification",
+      "url": "https://yashwanthsworkspace-38615211.atlassian.net/wiki/pages/viewpage.action?pageId=3375135",
+      "location": null
+    },
+    {
+      "section": "Key Features",
+      "fact": "The system uses a Go and Redis Idempotency Lock to prevent double charging when a user double-taps the pay button on a slow network.",
+      "source": "QA Test Matrix, Failure Modes & CI/CD Gates",
+      "url": "https://yashwanthsworkspace-38615211.atlassian.net/wiki/pages/viewpage.action?pageId=3342381",
+      "location": null
+    },
+    {
+      "section": "Key Features",
+      "fact": "A Go Poller and PostgreSQL database are used to handle delayed UPI payment webhooks by polling order status every 3 seconds for 30 seconds.",
+      "source": "QA Test Matrix, Failure Modes & CI/CD Gates",
+      "url": "https://yashwanthsworkspace-38615211.atlassian.net/wiki/pages/viewpage.action?pageId=3342381",
+      "location": null
+    },
+    {
+      "section": "Key Features",
+      "fact": "Kafka and the Razorpay Refund API are utilized to trigger instant auto-refunds when a restaurant runs out of an item after payment.",
+      "source": "QA Test Matrix, Failure Modes & CI/CD Gates",
+      "url": "https://yashwanthsworkspace-38615211.atlassian.net/wiki/pages/viewpage.action?pageId=3342381",
+      "location": null
+    },
+    {
+      "section": "Key Features",
+      "fact": "MQTT Last-Will and Flutter Mapbox are used to maintain the last known rider location with a staleness badge when GPS signal is lost.",
+      "source": "QA Test Matrix, Failure Modes & CI/CD Gates",
+      "url": "https://yashwanthsworkspace-38615211.atlassian.net/wiki/pages/viewpage.action?pageId=3342381",
+      "location": null
+    },
+    {
+      "section": "Use Cases and Test Cases",
+      "fact": "Test case C201 verifies that the second request returns an existing payment intent and the UI displays a Spinner_Locked state during double-tap scenarios.",
+      "source": "QA Test Matrix, Failure Modes & CI/CD Gates",
+      "url": "https://yashwanthsworkspace-38615211.atlassian.net/wiki/pages/viewpage.action?pageId=3342381",
+      "location": null
+    },
+    {
+      "section": "Use Cases and Test Cases",
+      "fact": "Test case C204 ensures the app displays a 'Verifying payment with bank...' message and enters a Payment_Verifying state when a UPI webhook is delayed by 20 seconds.",
+      "source": "QA Test Matrix, Failure Modes & CI/CD Gates",
+      "url": "https://yashwanthsworkspace-38615211.atlassian.net/wiki/pages/viewpage.action?pageId=3342381",
+      "location": null
+    },
+    {
+      "section": "Use Cases and Test Cases",
+      "fact": "Test case C209 confirms that users see a modal offering instant credit or item swap when an order is rejected due to stock unavailability.",
+      "source": "QA Test Matrix, Failure Modes & CI/CD Gates",
+      "url": "https://yashwanthsworkspace-38615211.atlassian.net/wiki/pages/viewpage.action?pageId=3342381",
+      "location": null
+    },
+    {
+      "section": "Use Cases and Test Cases",
+      "fact": "Test case C215 validates that the map holds the last known pin with a 'Last updated 45s ago' badge instead of jumping to coordinates (0,0) when GPS is lost.",
+      "source": "QA Test Matrix, Failure Modes & CI/CD Gates",
+      "url": "https://yashwanthsworkspace-38615211.atlassian.net/wiki/pages/viewpage.action?pageId=3342381",
+      "location": null
+    },
+    {
+      "section": "Tech Stack",
+      "fact": "The Flutter application quality gates include flutter analyze, widget golden tests against Figma snapshots, and patrol E2E checkout tests.",
+      "source": "QA Test Matrix, Failure Modes & CI/CD Gates",
+      "url": "https://yashwanthsworkspace-38615211.atlassian.net/wiki/pages/viewpage.action?pageId=3342381",
+      "location": null
+    },
+    {
+      "section": "Tech Stack",
+      "fact": "Go microservices are subject to golangci-lint, go test -race with at least 85% coverage, and Trivy container vulnerability scans before deployment.",
+      "source": "QA Test Matrix, Failure Modes & CI/CD Gates",
+      "url": "https://yashwanthsworkspace-38615211.atlassian.net/wiki/pages/viewpage.action?pageId=3342381",
+      "location": null
+    },
+    {
+      "section": "Architecture",
+      "fact": "The system deploys Go microservices to Kubernetes on AWS EKS after passing CI/CD quality gates.",
+      "source": "QA Test Matrix, Failure Modes & CI/CD Gates",
+      "url": "https://yashwanthsworkspace-38615211.atlassian.net/wiki/pages/viewpage.action?pageId=3342381",
+      "location": null
+    }
+  ],
+  "error": null
+}

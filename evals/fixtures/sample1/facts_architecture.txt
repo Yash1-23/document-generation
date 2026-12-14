@@ -1,0 +1,6 @@
+- Applying a coupon code triggers a POST request to the /cart/apply-promo endpoint. [1]
+- The Live Order Tracking bottom sheet has two defined states: 30% collapsed and 75% expanded. [1]
+- The system deploys Go microservices to Kubernetes on AWS EKS after passing CI/CD quality gates. [2]
+- Feature (To Do, Medium): Uses Kafka for event-driven architecture and Razorpay API for payment processing. [8]
+- Story (To Do, Medium): Rider app uses MQTT (EMQX) for GPS publishing, with a Go service forwarding data via WebSockets. [9]
+- Task (To Do, Medium): Deployment pipeline includes Trivy vulnerability scanning for Kubernetes (EKS) containers. [11]

@@ -1,0 +1,15 @@
+You are writing the "{{section}}" section of a technical document.
+Request: {{request}}
+
+Use ONLY these facts. Each fact ends with its citation number(s):
+{{facts}}
+
+Rules:
+- Write clear, concise markdown (short paragraphs or bullets). No section heading.
+- Put the citation [n] right after every fact you use.
+- Do not add anything that is not in the facts.
+- If two facts disagree (e.g. different tools or numbers for the same thing), do NOT pick one:
+  mention both with their citations, and list the disagreement in "conflicts".
+
+Return ONLY a JSON object in exactly this shape (no markdown fences):
+{"text": "...markdown with [n] citations...", "conflicts": ["...", "..."]}

@@ -1,0 +1,1 @@
+- Ragas is a framework for reference‑free evaluation of Retrieval Augmented Generation (RAG) pipelines, addressing the lack of human‑annotated datasets or reference answers for assessing RAG systems. [1]

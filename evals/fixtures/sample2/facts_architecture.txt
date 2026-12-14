@@ -1,0 +1,3 @@
+- The system receives a claim via FastAPI (JWT + RBAC), then an OCR agent extracts receipt data, followed by a deterministic rule engine performing BLOCK‑level checks. [1]
+- A LangGraph pipeline runs sequential agents: fraud detection → policy RAG → approval recommendation → persistence. [1]
+- Results are stored in PostgreSQL; claims enter a manager review queue with risk scores, policy verdicts, and recommendations. [1]

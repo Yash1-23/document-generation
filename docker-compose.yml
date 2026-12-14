@@ -1,0 +1,90 @@
+x-app: &app
+  build: .
+  env_file: .env
+  restart: unless-stopped
+  volumes:
+    - ./data:/app/data          # uploads (data/uploads) shared by ui + documents-mcp
+    - ./output:/app/output
+    - ./evals:/app/evals  
+
+services:
+  # ---------- Vector DB ----------
+  qdrant:
+    image: qdrant/qdrant:latest
+    restart: unless-stopped
+    volumes:
+      - qdrant_data:/qdrant/storage
+    ports: ["6333:6333"]        # optional: dashboard at http://localhost:6333/dashboard
+
+  # ---------- MCP servers ----------
+  github-mcp:
+    <<: *app
+    command: python -m docgen.mcp_clients.github_mcp_server
+    ports: ["8002:8002"]
+  testrail-mcp:
+    <<: *app
+    command: python -m docgen.mcp_clients.testrail_mcp_server
+    ports: ["8003:8003"]
+  documents-mcp:
+    <<: *app
+    command: python -m docgen.mcp_clients.documents_server
+    ports: ["8005:8005"]
+    volumes:
+    - ./data:/app/data
+    - ./output:/app/output
+    - fastembed_cache:/fastembed  
+    environment:
+      QDRANT_URL: "http://qdrant:6333"                     # server mode, no folder lock
+      FASTEMBED_CACHE_PATH: "/app/data/.fastembed"         # model downloaded once, kept in ./data
+    depends_on: [qdrant]
+
+  # ---------- A2A agents ----------
+  github:
+    <<: *app
+    command: python -m docgen.a2a_agents.github_a2a
+    environment:
+      PUBLIC_URL: "http://github:9001/"
+      GITHUB_MCP_URL: "http://github-mcp:8002/mcp"
+    depends_on: [github-mcp]
+  atlassian:
+    <<: *app
+    command: python -m docgen.a2a_agents.atlassian_a2a
+    environment:
+      PUBLIC_URL: "http://atlassian:9002/"
+  testrail:
+    <<: *app
+    command: python -m docgen.a2a_agents.testrail_a2a
+    environment:
+      PUBLIC_URL: "http://testrail:9003/"
+      TESTRAIL_MCP_URL: "http://testrail-mcp:8003/mcp"
+    depends_on: [testrail-mcp]
+  jira:
+    <<: *app
+    command: python -m docgen.a2a_agents.jira_a2a
+    environment:
+      PUBLIC_URL: "http://jira:9004/"
+  documents:
+    <<: *app
+    command: python -m docgen.a2a_agents.document_a2a
+    environment:
+      PUBLIC_URL: "http://documents:9005/"
+      DOCUMENTS_MCP_URL: "http://documents-mcp:8005/mcp"
+    depends_on: [documents-mcp]
+
+  # ---------- UI ----------
+  ui:
+    <<: *app
+    command: streamlit run ui/app.py --server.address=0.0.0.0 --server.port=8501
+    ports: ["8501:8501"]
+    environment:
+      GITHUB_A2A_URL: http://github:9001
+      ATLASSIAN_A2A_URL: http://atlassian:9002
+      TESTRAIL_A2A_URL: http://testrail:9003
+      JIRA_A2A_URL: http://jira:9004
+      DOCUMENTS_A2A_URL: http://documents:9005
+      TESTRAIL_MCP_URL: http://testrail-mcp:8003/mcp
+    depends_on: [github, atlassian, testrail, jira, documents]
+
+volumes:
+  qdrant_data:
+  fastembed_cache:

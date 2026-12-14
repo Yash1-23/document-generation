@@ -1,0 +1,57 @@
+{
+  "agent": "testrail",
+  "model": "gemini-3.5-flash-lite",
+  "steps": 8,
+  "findings": [
+    {
+      "section": "Use Cases and Test Cases",
+      "fact": "Test Case C46: Employee submits a valid expense claim with receipt. Verifies that creating a claim saves it as DRAFT, and uploading the receipt and submitting changes the status to SUBMITTED.",
+      "source": "TestRail C46",
+      "url": "https://yash.testrail.io/index.php?/cases/view/46",
+      "location": null
+    },
+    {
+      "section": "Use Cases and Test Cases",
+      "fact": "Test Case C47: Submission is blocked when receipt is missing. Verifies that creating a claim without a receipt and submitting is rejected with a 'receipt required' error.",
+      "source": "TestRail C47",
+      "url": "https://yash.testrail.io/index.php?/cases/view/47",
+      "location": null
+    },
+    {
+      "section": "Use Cases and Test Cases",
+      "fact": "Test Case C48: OCR extracts merchant, amount and date from a receipt. Verifies that uploading a receipt fills fields and comparing extracted amount with claimed amount flags mismatches as a WARNING.",
+      "source": "TestRail C48",
+      "url": "https://yash.testrail.io/index.php?/cases/view/48",
+      "location": null
+    },
+    {
+      "section": "Use Cases and Test Cases",
+      "fact": "Test Case C49: Duplicate receipt is flagged as fraud. Verifies that submitting a duplicate receipt creates a HIGH severity fraud alert and the manager review queue shows the claim with the alert.",
+      "source": "TestRail C49",
+      "url": "https://yash.testrail.io/index.php?/cases/view/49",
+      "location": null
+    },
+    {
+      "section": "Use Cases and Test Cases",
+      "fact": "Test Case C50: Claim above the policy limit is flagged. Verifies that submitting a meal claim above the policy limit returns a violation citing the policy clause.",
+      "source": "TestRail C50",
+      "url": "https://yash.testrail.io/index.php?/cases/view/50",
+      "location": null
+    },
+    {
+      "section": "Use Cases and Test Cases",
+      "fact": "Test Case C51: Manager approves a claim from the review queue. Verifies that selecting the claim shows agent analysis and recommendation, and approving changes the status to APPROVED and writes an audit log entry.",
+      "source": "TestRail C51",
+      "url": "https://yash.testrail.io/index.php?/cases/view/51",
+      "location": null
+    },
+    {
+      "section": "Use Cases and Test Cases",
+      "fact": "Test Case C52: Employee cannot approve their own claim. Verifies that calling the approve endpoint for an own claim results in rejection with 403 Forbidden.",
+      "source": "TestRail C52",
+      "url": "https://yash.testrail.io/index.php?/cases/view/52",
+      "location": null
+    }
+  ],
+  "error": null
+}

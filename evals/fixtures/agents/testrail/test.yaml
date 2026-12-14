@@ -1,0 +1,10 @@
+- description: TestRail agent 
+  vars:
+    query: "Generate technical documentation"
+    context: file://fixtures/agents/testrail/context.txt
+    findings: file://fixtures/agents/testrail/findings.txt
+  assert:
+    - type: context-recall
+      value: "TODO: one test case title and its expected result"
+    - type: context-recall
+      value: "TODO: the test suite or section name"

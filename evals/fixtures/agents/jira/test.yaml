@@ -1,0 +1,8 @@
+- description: Jira agent - QuickBite v2.4 issues
+  vars:
+    query: "Generate technical documentation for QuickBite v2.4 release"
+  assert:
+    - type: context-recall
+      value: "KAN-1 is the QuickBite v2.4 epic for reliable checkout and live order tracking"
+    - type: context-recall
+      value: "KAN-4 one-tap UPI checkout uses Redis idempotency locking to prevent duplicate charges"

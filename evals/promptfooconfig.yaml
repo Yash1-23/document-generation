@@ -1,0 +1,118 @@
+description: Section-writer prompt gate (product-agnostic checks, multiple samples)
+
+prompts:
+  - file://../src/docgen/prompts/section_writer.txt
+
+providers:
+  - id: google:gemini-3.8-flash
+    config:
+      temperature: 0
+
+defaultTest:
+  options:
+    transform: output.replace(/^```(?:json)?\s*/, '').replace(/\s*```$/, '')
+    provider:
+      id: groq:openai/gpt-oss-120b
+      config:
+        temperature: 0
+  assert:
+    - type: is-json
+      metric: structure
+    - type: javascript
+      metric: structure
+      value: JSON.parse(output).text.trim().length > 50
+    - type: javascript
+      metric: structure
+      value: "!/^#/m.test(JSON.parse(output).text)"
+    - type: javascript
+      metric: citations
+      value: /\[\d+\]/.test(JSON.parse(output).text)
+    - type: javascript
+      metric: citations
+      value: |
+        const used = [...JSON.parse(output).text.matchAll(/\[(\d+)\]/g)].map(m => m[1]);
+        return used.every(n => context.vars.facts.includes(`[${n}]`));
+    - type: llm-rubric
+      metric: faithfulness
+      value: >
+        The "text" field states only things supported by these facts.
+        Fail if it adds any feature, tool, number or test case not in the facts.
+        Facts: {{facts}}
+
+tests:
+  # ---------- sample1: Confluence + Jira ----------
+  - description: "[sample1] Purpose"
+    vars:
+      request: Technical documentation for QuickBite v2.4 Release
+      section: Purpose
+      facts: file://fixtures/sample1/facts_purpose.txt
+  - description: "[sample1] Key Features"
+    vars:
+      request: Technical documentation for QuickBite v2.4 Release
+      section: Key Features
+      facts: file://fixtures/sample1/facts_key_features.txt
+  - description: "[sample1] Architecture"
+    vars:
+      request: Technical documentation for QuickBite v2.4 Release
+      section: Architecture
+      facts: file://fixtures/sample1/facts_architecture.txt
+  - description: "[sample1] Use Cases and Test Cases"
+    vars:
+      request: Technical documentation for QuickBite v2.4 Release
+      section: Use Cases and Test Cases
+      facts: file://fixtures/sample1/facts_use_cases_and_test_cases.txt
+  - description: "[sample1] Tech Stack"
+    vars:
+      request: Technical documentation for QuickBite v2.4 Release
+      section: Tech Stack
+      facts: file://fixtures/sample1/facts_tech_stack.txt
+
+  # ---------- sample2: GitHub + TestRail ----------
+  - description: "[sample2] Purpose"
+    vars:
+      request: Technical documentation for ClaimFlow
+      section: Purpose
+      facts: file://fixtures/sample2/facts_purpose.txt
+  - description: "[sample2] Key Features"
+    vars:
+      request: Technical documentation for ClaimFlow
+      section: Key Features
+      facts: file://fixtures/sample2/facts_key_features.txt
+  - description: "[sample2] Architecture"
+    vars:
+      request: Technical documentation for ClaimFlow
+      section: Architecture
+      facts: file://fixtures/sample2/facts_architecture.txt
+  - description: "[sample2] Use Cases and Test Cases"
+    vars:
+      request: Technical documentation for ClaimFlow
+      section: Use Cases and Test Cases
+      facts: file://fixtures/sample2/facts_use_cases_and_test_cases.txt
+  - description: "[sample2] Tech Stack"
+    vars:
+      request: Technical documentation for ClaimFlow
+      section: Tech Stack
+      facts: file://fixtures/sample2/facts_tech_stack.txt
+
+  # ---------- sample3: Documents (PDF) ----------
+  - description: "[sample3] Purpose"
+    vars:
+      request: Technical documentation for the research paper
+      section: Purpose
+      facts: file://fixtures/sample3/facts_purpose.txt
+  - description: "[sample3] Key Features"
+    vars:
+      request: Technical documentation for the research paper
+      section: Key Features
+      facts: file://fixtures/sample3/facts_key_features.txt
+  - description: "[sample3] Architecture"
+    vars:
+      request: Technical documentation for the research paper
+      section: Architecture
+      facts: file://fixtures/sample3/facts_architecture.txt
+ 
+  - description: "[sample3] Tech Stack"
+    vars:
+      request: Technical documentation for the research paper
+      section: Tech Stack
+      facts: file://fixtures/sample3/facts_tech_stack.txt

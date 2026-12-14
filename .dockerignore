@@ -1,0 +1,13 @@
+.venv
+__pycache__
+*.pyc
+.git
+.env
+output
+data/qdrant
+data/chunks
+data/.fastembed
+**/.cache
+**/fastembed_cache
+**/models--*
+evals/
