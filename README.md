@@ -51,9 +51,13 @@ Documents   	Uploaded PDF/DOC/XLSX/CSV	         Custom Documents MCP + Qdrant	  
 
 	Section                 	                       Content
 1	Purpose         	                      What the product/feature is and why it exists
+
 2	Key Features	                          Main capabilities
+
 3	Use Cases & Test Cases              	  User scenarios mapped to test coverage
+
 4	Tech Stack	                            Languages, frameworks, infrastructure
+
 5	References	                            Git repo, Swagger/API links, source pages
 
 
@@ -80,29 +84,50 @@ LangSmith — full traces of every agent run: tool calls, LLM calls, latency and
 
 
 ## 8. Tech Stack
+
 Layer                  	                     Tools
+
 Agents & orchestration	             LangGraph, LangChain
+
 Tool protocol	                           MCP (FastMCP)
+
 Agent                                   communication	A2A
+
 LLMs	                         Groq (gpt-oss-120b, gpt-oss-20b), Google Gemini, Qwen — selectable per agent
+
 Retrieval                                Qdrant, FastEmbed
+
 UI	                                           Streamlit
+
 Evaluation	                                    promptfoo
+
 Observability	                                  LangSmith
+
 Packaging	                              uv, Docker, Docker Compose
+
 Deployment	                               AWS EC2 (Ubuntu 24.04)
 
 ## 9. Project Structure
 document-generation/
+
 ├── src/docgen/
-│   ├── a2a_agents/        # 5 A2A agent services
+
+│   ├── a2a_agents/  # 5 A2A agent services
+
 │   └── mcp_clients/       # MCP servers (GitHub, TestRail, Documents)
+
 ├── ui/app.py              # Streamlit front end
+
 ├── evals/                 # promptfoo evaluation configs
+
 ├── config/                # configuration
+
 ├── scripts/               # test & utility scripts
+
 ├── Dockerfile
+
 ├── docker-compose.yml     # 10 services
+
 └── pyproject.toml / uv.lock
 
 
@@ -194,12 +219,15 @@ The writer gate needs GOOGLE_API_KEY (writer) and GROQ_API_KEY (grader) in .env.
 - Only port 8501 is open to the public; MCP servers, agents and Qdrant stay internal
 - Secrets live in .env on the server and are never committed
 
-13. Demo
+## 13. Demo
 
 Demo product: QuickBite v2.4 Release (a food-delivery app: one-tap UPI checkout + live order tracking) — Confluence pages, a GitHub repo, Jira tickets, TestRail cases and an uploaded payments runbook PDF are combined into one technical document.
 Example output footer:  
+
 How this document was generated
+
 Generated: 2026-12-15 23:41 IST
+
 Writer: orchestrator-2 (gemini-3.8-flash)
 Agent: github (openai/gpt-oss-120b, 4 steps, 17 findings)
 Agent: jira (gemini-3.1-flash-lite, 2 steps, 21 findings)
