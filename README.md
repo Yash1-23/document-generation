@@ -74,8 +74,9 @@ Free-tier friendly — built to run without paid LLM subscriptions.
 
 ## 7. Evaluation & Observability
 promptfoo — prompts are versioned and evaluated; prompt changes are checked before being committed.
-What is tested	Test cases	Pass rate
-All template sections present	__	__ %
+
+What is tested	                     Test cases	                                    Pass rate
+All template sections present	     __	                                                  __ %
 Every claim has a citation	__	__ %
 "No information found" when no evidence (no hallucination)	__	__ %
 Findings match the source (LLM-as-judge)	__	__ %
@@ -156,11 +157,17 @@ qdrant	                                           6333	                 Vector d
 Run everything with Docker (recommended)
 
 bash
+
 docker compose up -d --build        # build and start all 10 services
+
 docker compose ps                   # check every service is Up
+
 docker compose logs -f              # follow all logs
+
 docker compose logs -f documents-mcp   # follow one service
+
 docker compose restart jira         # restart one service
+
 docker compose down                 # stop everything
 
 
