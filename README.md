@@ -26,7 +26,7 @@ A multi-agent system where each agent is a specialist for one source. Agents run
 
 Every document records which agent found what and which model generated it, so the output is traceable, not a black box.
 
-**Ways to generate:**
+**How it works:**
 
 - From links & files — paste Confluence/GitHub/Jira links and upload PDFs/docs
 
@@ -210,7 +210,7 @@ docker run -p 6333:6333 qdrant/qdrant
 ### 2. MCP servers
 
 ```bash
-uv run python -m docgen.mcp_clients.atlassian_mcp_server  # remote hosted by Atlassian
+uv run python -m docgen.mcp_clients.atlassian_mcp_server   # Atlassian MCP remote hosted by Atlssian ; used by the confulence and jira agents
 uv run python -m docgen.mcp_clients.github_mcp_server     # :8002
 uv run python -m docgen.mcp_clients.testrail_mcp_server   # :8003
 uv run python -m docgen.mcp_clients.documents_server      # :8005
@@ -236,7 +236,7 @@ uv run streamlit run ui/app.py --server.port 8501
 
 Open http://localhost:8501
 
-When running outside Docker, point services at localhost instead of Docker service names, for example GITHUB_MCP_URL=http://localhost:8002/mcp and GITHUB_A2A_URL=http://localhost:9001. <!-- TODO: confirm the default URLs in your code -->
+When running outside Docker, point services at localhost instead of Docker service names, for example GITHUB_MCP_URL=http://localhost:8002/mcp and GITHUB_A2A_URL=http://localhost:9001. 
 
 ## Evaluation
 
@@ -259,7 +259,7 @@ The writer gate needs GOOGLE_API_KEY (writer) and GROQ_API_KEY (grader) in .env.
 
 ## 13. Demo
 
-Demo product: QuickBite v2.4 Release (a food-delivery app: one-tap UPI checkout + live order tracking) — Confluence pages, a GitHub repo, Jira tickets, TestRail cases and an uploaded payments runbook PDF are combined into one technical document.
+Demo product: QuickBite v2.4 Release (a food-delivery app: one-tap UPI checkout + live order tracking) — Confluence pages, a GitHub repo, Jira tickets, TestRail cases are combined into one technical document.
 
 Example output footer:
 
