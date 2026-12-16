@@ -158,6 +158,11 @@ Rules:
   * References: blockers, dependencies and issue links (e.g. "KAN-5 blocks KAN-3").
 - "section" must be exactly one of the section names above.
 - Skip sections with no facts. At most 15 findings.
+- Each finding comes from ONE issue. Cite only the issue whose own summary or description
+  states the fact. Never cite an issue that only mentions the topic in passing
+  (e.g. do not cite a UI story for a backend or pricing-engine fact).
+  If a fact needs two issues, write two findings.
+- Never repeat a fact or technology in the same section. Merge duplicates into one finding.
 - source = the SOURCE line of the issue the fact came from; url = that issue's URL line.
 
 Return ONLY a JSON object in exactly this shape (no markdown, no plain array):

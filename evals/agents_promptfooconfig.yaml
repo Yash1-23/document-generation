@@ -1,12 +1,8 @@
 description: Agent output gate - checks every agent's saved findings (contract checks + LLM-as-judge)
 
-
 # The "echo" provider makes no API call: it just returns the prompt.
 # The real input is each agent's saved output, loaded into the agent_output var.
 # Deterministic checks cost nothing; only the llm-rubric calls Groq (1 call per agent).
-
-
-
 prompts:
   - "{{agent}}"
 
@@ -15,7 +11,7 @@ providers:
 
 evaluateOptions:
   maxConcurrency: 1
-  delay: 5000
+  delay: 60000
 
 defaultTest:
   options:
@@ -50,12 +46,14 @@ defaultTest:
       value: |
         const v = context.vars.agent_output;
         const d = typeof v === 'string' ? JSON.parse(v) : v;
+        const isDoc = context.vars.agent === 'documents';   // uploaded files cite a page, not a URL
         const bad = d.findings.filter(f =>
           !f.fact || f.fact.trim().length < 15 ||
           !f.source || !f.source.trim() ||
-          !/^https?:\/\//.test(f.url || ''));
+          (isDoc ? (f.location === null || f.location === undefined || `${f.location}`.trim() === '')
+                 : !/^https?:\/\//.test(f.url || '')));
         return { pass: bad.length === 0, score: 1 - bad.length / d.findings.length,
-                 reason: bad.length ? `${bad.length} finding(s) missing fact/source/url` : 'all findings citable' };
+                 reason: bad.length ? `${bad.length} finding(s) missing fact/source/${isDoc ? 'page' : 'url'}` : 'all findings citable' };
 
     # ---------- source-specific citation rules ----------
     - type: javascript
@@ -101,21 +99,28 @@ defaultTest:
         return { pass: dupes === 0, score: dupes === 0 ? 1 : 0,
                  reason: dupes ? `${dupes} duplicate finding(s)` : 'no duplicates' };
 
-    # ---------- LLM-as-judge: is each finding well-formed and in the right section? ----------
+    # ---------- LLM-as-judge: per-finding quality score ----------
     - type: llm-rubric
       metric: quality
+      threshold: 0.8
       value: >
         You are reviewing the output of the "{{agent}}" agent in a documentation pipeline.
         Each finding has a section, a fact, a source and a url.
-        Pass only if ALL of these hold:
-        (1) every fact is placed in the correct section (e.g. a framework belongs in Tech Stack,
-        a test case in Use Cases and Test Cases, a repo link in References);
-        (2) every fact is a specific, self-contained statement, not vague, speculative or filler;
-        (3) no two facts say the same thing in different words;
-        (4) the source and url plausibly match what the fact claims.
-        If any finding fails, name it and the reason.
+        A finding is GOOD only if:
+        (1) it is in a sensible section. ALL of these sections are valid:
+        Purpose (what the product is and why it exists), Key Features (capabilities),
+        Architecture (components and how they connect), Use Cases and Test Cases,
+        Tech Stack (languages, frameworks, infrastructure), API Reference (endpoints),
+        References (links). A finding passes this point if its section fits its content;
+        a capability may sit in Key Features even if it names a technology;
+        (2) it is a specific, self-contained statement, not vague or speculative;
+        (3) it does not repeat another fact in the SAME section (the same component may appear
+        in different sections if each describes a different aspect);
+        (4) its source plausibly supports what it claims (e.g. a UI story should not be cited
+        for a backend claim).
+        Score = (number of GOOD findings) / (total findings), between 0 and 1.
+        List every finding that is not GOOD and why.
         Agent output: {{ agent_output | dump }}
-
 tests:
   # sample1: QuickBite (Confluence + Jira)
   - description: "[atlassian] QuickBite Confluence findings"

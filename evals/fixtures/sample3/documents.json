@@ -1,11 +1,11 @@
 {
   "agent": "documents",
   "model": "openai/gpt-oss-20b",
-  "steps": 4,
+  "steps": 6,
   "findings": [
     {
       "section": "Purpose",
-      "fact": "Ragas is a framework for reference‑free evaluation of Retrieval Augmented Generation (RAG) pipelines, addressing the lack of human‑annotated datasets or reference answers for assessing RAG systems.",
+      "fact": "Ragas is a framework for reference‑free evaluation of Retrieval Augmented Generation (RAG) pipelines, addressing the lack of reference answers and the need to estimate correctness proxies such as faithfulness and recall in RAG systems.",
       "source": "sample3_paper.pdf",
       "url": "file:///app/data/uploads/sample3_paper.pdf",
       "location": "page 3"
@@ -19,10 +19,10 @@
     },
     {
       "section": "Architecture",
-      "fact": "RAG systems consist of a retrieval module and an LLM‑based generation module that supplies knowledge from a reference textual database; Ragas evaluates these components.",
+      "fact": "Ragas evaluates a standard RAG setting where a question q is first used to retrieve context c(q) and then an LLM generates an answer a_s(q). The framework estimates faithfulness and recall as proxies for correctness.",
       "source": "sample3_paper.pdf",
       "url": "file:///app/data/uploads/sample3_paper.pdf",
-      "location": "page 1"
+      "location": "page 2"
     },
     {
       "section": "Tech Stack",

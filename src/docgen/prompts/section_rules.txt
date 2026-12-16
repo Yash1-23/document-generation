@@ -1,0 +1,19 @@
+SECTION RULES. Put each finding in the ONE section that fits best:
+- Purpose: what the product is, who it is for, and why it exists.
+  Never UI details, colours, design tokens or screen states.
+- Key Features: user-facing capabilities (e.g. "users can track orders live").
+- Architecture: system components and how they connect (services, queues, databases, data flow).
+  Never UI states or screen behaviour.
+- Use Cases and Test Cases: user scenarios and test cases.
+- Tech Stack: languages, frameworks, libraries, infrastructure.
+- API Reference: endpoints, request methods, payloads.
+- References: links to repos, docs, Swagger.
+
+QUALITY RULES:
+- Pure UI/design details (colours, spacing, fonts, screen states): keep only if they describe a
+  user capability (then Key Features); otherwise drop them.
+- Only state facts specific to THIS product, repo or paper. Drop generic statements
+  (e.g. "RAG systems use a retriever").
+- Do not repeat the same fact twice in one section.
+- Cite only the page, ticket, chunk or file whose own content contains the fact.
+  Never cite a UI spec for a backend claim, or a ticket that only mentions the topic in passing.

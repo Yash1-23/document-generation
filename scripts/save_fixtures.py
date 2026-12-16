@@ -31,9 +31,9 @@ SAMPLES = {
         },
     },
        "sample3": {
-        "request": "Technical documentation for <PDF subject>",
+        "request": "Technical documentation for Ragas research paper",
         "agents": {
-            "documents": lambda r: run_documents_agent(r, SECTIONS, sources=["<path from step 3>"]),
+            "documents": lambda r: run_documents_agent(r, SECTIONS, sources=["/app/data/uploads/sample3_paper.pdf"]),
         },
     },
 }

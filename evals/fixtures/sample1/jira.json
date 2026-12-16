@@ -5,170 +5,156 @@
   "findings": [
     {
       "section": "Purpose",
-      "fact": "Epic (In Progress, Medium): QuickBite v2.4 aims to improve checkout reliability and introduce live order tracking for the Bengaluru market.",
+      "fact": "Epic (In Progress, Medium): QuickBite v2.4 aims to deliver reliable checkout and live order tracking for the Bengaluru market.",
       "source": "KAN-1: QuickBite v2.4 – Reliable checkout and live order tracking",
       "url": "https://yashwanthsworkspace-38615211.atlassian.net/browse/KAN-1",
       "location": null
     },
     {
       "section": "Key Features",
-      "fact": "Story (To Do, Medium): Implementation of a Cart & Bill Summary screen featuring a tip selector and GST breakdown.",
+      "fact": "Story (To Do, Medium): Cart & Bill Summary screen with tip selector and GST breakdown.",
       "source": "KAN-2: Cart & Bill Summary screen with tip selector and GST breakdown",
       "url": "https://yashwanthsworkspace-38615211.atlassian.net/browse/KAN-2",
       "location": null
     },
     {
       "section": "Key Features",
-      "fact": "Story (To Do, Medium): Development of a Coupon & Offer drawer to allow users to apply bank and UPI discounts.",
+      "fact": "Story (To Do, Medium): Coupon & Offer drawer for applying bank and UPI discounts.",
       "source": "KAN-3: Coupon & Offer drawer with bank/UPI offers",
       "url": "https://yashwanthsworkspace-38615211.atlassian.net/browse/KAN-3",
       "location": null
     },
     {
       "section": "Key Features",
-      "fact": "Story (To Do, High): One-tap UPI checkout integration designed to prevent duplicate charges.",
+      "fact": "Story (To Do, High): One-tap UPI checkout implementation with idempotency to prevent double charges.",
       "source": "KAN-4: One-tap UPI checkout without double charging",
       "url": "https://yashwanthsworkspace-38615211.atlassian.net/browse/KAN-4",
       "location": null
     },
     {
       "section": "Key Features",
-      "fact": "Task (To Do, High): Implementation of status polling to handle delayed UPI webhooks and prevent premature failure screens.",
+      "fact": "Task (To Do, High): Status polling mechanism to handle delayed UPI webhooks.",
       "source": "KAN-5: Handle delayed UPI webhooks with status polling",
       "url": "https://yashwanthsworkspace-38615211.atlassian.net/browse/KAN-5",
       "location": null
     },
     {
-      "section": "Use Cases and Test Cases",
-      "fact": "Story (To Do, Medium): Cart state must persist through 4G/5G network drops during the checkout process.",
+      "section": "Architecture",
+      "fact": "Story (To Do, Medium): Cart state is managed via Riverpod and persists through network drops, while pricing is handled by a Go engine with Redis storage.",
       "source": "KAN-2: Cart & Bill Summary screen with tip selector and GST breakdown",
       "url": "https://yashwanthsworkspace-38615211.atlassian.net/browse/KAN-2",
       "location": null
     },
     {
-      "section": "Use Cases and Test Cases",
-      "fact": "Story (To Do, High): TestRail C201 requires that a second tap on a slow network returns an existing payment intent rather than creating a new charge.",
+      "section": "Architecture",
+      "fact": "Story (To Do, High): Payment flow utilizes Kong for JWT auth, a Go payment service with Redis locking, PostgreSQL for persistence, and Razorpay UPI.",
       "source": "KAN-4: One-tap UPI checkout without double charging",
       "url": "https://yashwanthsworkspace-38615211.atlassian.net/browse/KAN-4",
       "location": null
     },
     {
       "section": "Use Cases and Test Cases",
-      "fact": "Task (To Do, High): TestRail C204 verifies that the app displays a 'Verifying payment' state when a webhook is delayed by up to 20 seconds.",
+      "fact": "Story (To Do, High): TestRail C201 verifies that a second tap on a slow network returns the existing payment intent instead of creating a new charge.",
+      "source": "KAN-4: One-tap UPI checkout without double charging",
+      "url": "https://yashwanthsworkspace-38615211.atlassian.net/browse/KAN-4",
+      "location": null
+    },
+    {
+      "section": "Use Cases and Test Cases",
+      "fact": "Task (To Do, High): TestRail C204 verifies that the app shows a verification state during a 20s webhook delay instead of a failure screen.",
       "source": "KAN-5: Handle delayed UPI webhooks with status polling",
       "url": "https://yashwanthsworkspace-38615211.atlassian.net/browse/KAN-5",
       "location": null
     },
     {
       "section": "Tech Stack",
-      "fact": "Story (To Do, Medium): Uses Go for the pricing engine and Redis for active cart storage with a 24-hour TTL.",
-      "source": "KAN-2: Cart & Bill Summary screen with tip selector and GST breakdown",
-      "url": "https://yashwanthsworkspace-38615211.atlassian.net/browse/KAN-2",
-      "location": null
-    },
-    {
-      "section": "Tech Stack",
-      "fact": "Story (To Do, High): Payment architecture includes Kong (JWT auth), Go Payment Service, Redis, PostgreSQL, and Razorpay UPI.",
+      "fact": "Go, Redis, Riverpod, PostgreSQL, Kong, Razorpay UPI.",
       "source": "KAN-4: One-tap UPI checkout without double charging",
       "url": "https://yashwanthsworkspace-38615211.atlassian.net/browse/KAN-4",
       "location": null
     },
     {
       "section": "References",
-      "fact": "Epic (In Progress, Medium): References include Confluence documentation for System Architecture, UI/UX, API contracts, and QA Test Matrix.",
+      "fact": "Epic (In Progress, Medium): KAN-1 acts as the parent for all v2.4 checkout and payment stories.",
       "source": "KAN-1: QuickBite v2.4 – Reliable checkout and live order tracking",
       "url": "https://yashwanthsworkspace-38615211.atlassian.net/browse/KAN-1",
       "location": null
     },
     {
       "section": "Key Features",
-      "fact": "Feature (To Do, Medium): Auto-refund system for rejected items using Kafka events and Razorpay API.",
+      "fact": "Feature (To Do, Medium): Auto-refund system for rejected items using Razorpay Refund API and Kafka events.",
       "source": "KAN-6: Auto-refund when a restaurant runs out of an item after payment",
       "url": "https://yashwanthsworkspace-38615211.atlassian.net/browse/KAN-6",
       "location": null
     },
     {
       "section": "Key Features",
-      "fact": "Story (To Do, Medium): Live order tracking map with rider location updates every 5 seconds.",
+      "fact": "Story (To Do, Medium): Live order tracking map with rider location updates every 5 seconds via MQTT and WebSockets.",
       "source": "KAN-7: Live order tracking map with rider location every 5 seconds",
       "url": "https://yashwanthsworkspace-38615211.atlassian.net/browse/KAN-7",
       "location": null
     },
     {
       "section": "Key Features",
-      "fact": "Task (To Do, Medium): Push notifications for order stages using Firebase Cloud Messaging.",
+      "fact": "Task (To Do, Medium): Push notifications for order stages using Firebase Cloud Messaging and ARB translation keys.",
       "source": "KAN-8: Push notifications for order stages via FCM",
       "url": "https://yashwanthsworkspace-38615211.atlassian.net/browse/KAN-8",
       "location": null
     },
     {
       "section": "Key Features",
-      "fact": "Task (To Do, Medium): Implementation of CI/CD quality gates for Flutter and Go services.",
-      "source": "KAN-9: CI/CD quality gates for Flutter app and Go services",
-      "url": "https://yashwanthsworkspace-38615211.atlassian.net/browse/KAN-9",
-      "location": null
-    },
-    {
-      "section": "Architecture",
-      "fact": "Feature (To Do, Medium): Uses Kafka for event-driven architecture and Razorpay API for payment processing.",
-      "source": "KAN-6: Auto-refund when a restaurant runs out of an item after payment",
-      "url": "https://yashwanthsworkspace-38615211.atlassian.net/browse/KAN-6",
-      "location": null
-    },
-    {
-      "section": "Architecture",
-      "fact": "Story (To Do, Medium): Rider app uses MQTT (EMQX) for GPS publishing, with a Go service forwarding data via WebSockets.",
-      "source": "KAN-7: Live order tracking map with rider location every 5 seconds",
-      "url": "https://yashwanthsworkspace-38615211.atlassian.net/browse/KAN-7",
-      "location": null
-    },
-    {
-      "section": "Architecture",
-      "fact": "Task (To Do, Medium): Deployment pipeline includes Trivy vulnerability scanning for Kubernetes (EKS) containers.",
+      "fact": "Task (To Do, Medium): Implementation of CI/CD quality gates for Flutter and Go services using GitHub Actions.",
       "source": "KAN-9: CI/CD quality gates for Flutter app and Go services",
       "url": "https://yashwanthsworkspace-38615211.atlassian.net/browse/KAN-9",
       "location": null
     },
     {
       "section": "Use Cases and Test Cases",
-      "fact": "Feature (To Do, Medium): Missing Figma modal design is a blocker for release; verified via TestRail C209.",
+      "fact": "Feature (To Do, Medium): TestRail C209 covers the auto-refund flow when a restaurant rejects an item.",
       "source": "KAN-6: Auto-refund when a restaurant runs out of an item after payment",
       "url": "https://yashwanthsworkspace-38615211.atlassian.net/browse/KAN-6",
       "location": null
     },
     {
       "section": "Use Cases and Test Cases",
-      "fact": "Story (To Do, Medium): Acceptance criteria includes handling GPS loss via MQTT Last-Will; verified via TestRail C215.",
+      "fact": "Story (To Do, Medium): TestRail C215 covers MQTT Last-Will behavior for rider GPS loss during order tracking.",
       "source": "KAN-7: Live order tracking map with rider location every 5 seconds",
       "url": "https://yashwanthsworkspace-38615211.atlassian.net/browse/KAN-7",
       "location": null
     },
     {
       "section": "Tech Stack",
-      "fact": "Feature (To Do, Medium): Kafka, Razorpay API, UPI.",
+      "fact": "Task (To Do, Medium): Uses Kafka, Razorpay Refund API, and UPI for payment processing.",
       "source": "KAN-6: Auto-refund when a restaurant runs out of an item after payment",
       "url": "https://yashwanthsworkspace-38615211.atlassian.net/browse/KAN-6",
       "location": null
     },
     {
       "section": "Tech Stack",
-      "fact": "Story (To Do, Medium): Mapbox, MQTT (EMQX), Go, WebSockets.",
+      "fact": "Story (To Do, Medium): Uses Mapbox, MQTT (EMQX), and Go for real-time rider location tracking.",
       "source": "KAN-7: Live order tracking map with rider location every 5 seconds",
       "url": "https://yashwanthsworkspace-38615211.atlassian.net/browse/KAN-7",
       "location": null
     },
     {
       "section": "Tech Stack",
-      "fact": "Task (To Do, Medium): Firebase Cloud Messaging (FCM), ARB translation keys.",
+      "fact": "Task (To Do, Medium): Uses Firebase Cloud Messaging (FCM) and ARB for multi-language notifications.",
       "source": "KAN-8: Push notifications for order stages via FCM",
       "url": "https://yashwanthsworkspace-38615211.atlassian.net/browse/KAN-8",
       "location": null
     },
     {
       "section": "Tech Stack",
-      "fact": "Task (To Do, Medium): Flutter, GitHub Actions, golangci-lint, Trivy, Kubernetes (EKS).",
+      "fact": "Task (To Do, Medium): Uses Flutter, Go, GitHub Actions, Patrol, Trivy, and Kubernetes (EKS) for CI/CD.",
       "source": "KAN-9: CI/CD quality gates for Flutter app and Go services",
       "url": "https://yashwanthsworkspace-38615211.atlassian.net/browse/KAN-9",
+      "location": null
+    },
+    {
+      "section": "References",
+      "fact": "Feature (To Do, Medium): Missing Figma frame for the refund modal is flagged in the QA Test Matrix.",
+      "source": "KAN-6: Auto-refund when a restaurant runs out of an item after payment",
+      "url": "https://yashwanthsworkspace-38615211.atlassian.net/browse/KAN-6",
       "location": null
     }
   ],

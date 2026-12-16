@@ -13,7 +13,7 @@ import json
 import os
 import re
 from typing import TypedDict
-
+from pathlib import Path
 from fastmcp import Client
 from langchain_core.tools import tool
 from langgraph.graph import END, START, StateGraph
@@ -22,6 +22,11 @@ from docgen.llm import get_structured, model_for
 from docgen.mcp_clients.atlassian_mcp_server import CLOUD_ID, atlassian_client, allowed_tools, CONFLUENCE_TOOLS
 from docgen.schemas import AgentOutput, Findings
 
+# Shared section-placement rules (same file for every agent).
+SECTION_RULES = (
+    Path(__file__).resolve().parents[1] / "prompts" / "section_rules.txt"
+).read_text(encoding="utf-8")
+
 AGENT = "atlassian"
 MODEL = model_for("agent", agent=AGENT)
 MAX_PAGE_CHARS = 6000
@@ -29,6 +34,8 @@ MAX_PAGES = int(os.getenv("ATLASSIAN_MAX_PAGES", "25"))
 MAX_CONCURRENCY = int(os.getenv("EXTRACT_CONCURRENCY", "1"))
 PARENT_ID = os.getenv("ATLASSIAN_PARENT_PAGE_ID", "3309585")
 WIKI = f"https://{CLOUD_ID}/wiki"
+
+
 
 
 # ---------- tools ----------
@@ -131,7 +138,7 @@ Return ONLY a JSON object in exactly this shape (no markdown, no plain array):
 PAGE:
 {content}"""
 
-
+EXTRACT = EXTRACT.replace("\nReturn ONLY", "\n" + SECTION_RULES.strip() + "\n\nReturn ONLY", 1)
 # ---------- graph ----------
 def build_graph(tools: list, cache: dict):
     search_pages = tools[0]

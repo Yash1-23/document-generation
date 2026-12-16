@@ -12,7 +12,7 @@ import asyncio
 import json
 import os
 from typing import Annotated, TypedDict
-
+from pathlib import Path
 from dotenv import load_dotenv
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langchain_groq import ChatGroq
@@ -26,6 +26,9 @@ from docgen.llm import get_chat, model_for
 from docgen.schemas import AgentOutput, Finding
 
 load_dotenv()
+SECTION_RULES = (
+    Path(__file__).resolve().parents[1] / "prompts" / "section_rules.txt"
+).read_text(encoding="utf-8")
 
 DOCUMENTS_MCP_URL = os.getenv("DOCUMENTS_MCP_URL", "http://127.0.0.1:8005/mcp")
 MODEL = model_for("agent",agent="documents")
@@ -104,6 +107,8 @@ For each finding:
 Skip any section the notes mark NOT FOUND. Skip facts without a url.
 Do not add, merge or invent facts."""
 
+
+EXTRACT_PROMPT = EXTRACT_PROMPT + "\n\n" + SECTION_RULES.strip() 
 
 class State(TypedDict):
     messages: Annotated[list, add_messages]
