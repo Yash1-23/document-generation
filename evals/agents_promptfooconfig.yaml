@@ -1,0 +1,144 @@
+description: Agent output gate - checks every agent's saved findings (contract checks + LLM-as-judge)
+
+
+# The "echo" provider makes no API call: it just returns the prompt.
+# The real input is each agent's saved output, loaded into the agent_output var.
+# Deterministic checks cost nothing; only the llm-rubric calls Groq (1 call per agent).
+
+
+
+prompts:
+  - "{{agent}}"
+
+providers:
+  - echo
+
+evaluateOptions:
+  maxConcurrency: 1
+  delay: 5000
+
+defaultTest:
+  options:
+    provider:
+      id: groq:openai/gpt-oss-120b
+      config:
+        temperature: 0
+  assert:
+    # ---------- contract: the shape Orchestrator 2 depends on ----------
+    - type: javascript
+      metric: contract
+      value: |
+        const v = context.vars.agent_output;
+        const d = typeof v === 'string' ? JSON.parse(v) : v;
+        if (d.error) return { pass: false, score: 0, reason: `agent error: ${d.error}` };
+        if (!Array.isArray(d.findings) || d.findings.length === 0)
+          return { pass: false, score: 0, reason: 'no findings' };
+        return { pass: true, score: 1, reason: `${d.findings.length} findings` };
+
+    - type: javascript
+      metric: contract
+      value: |
+        const v = context.vars.agent_output;
+        const d = typeof v === 'string' ? JSON.parse(v) : v;
+        const ok = d.agent === context.vars.agent && !!d.model && d.steps >= 1;
+        return { pass: ok, score: ok ? 1 : 0,
+                 reason: ok ? 'agent, model and steps recorded' : `bad provenance: agent=${d.agent} model=${d.model} steps=${d.steps}` };
+
+    # ---------- citations: every finding must be citable ----------
+    - type: javascript
+      metric: citations
+      value: |
+        const v = context.vars.agent_output;
+        const d = typeof v === 'string' ? JSON.parse(v) : v;
+        const bad = d.findings.filter(f =>
+          !f.fact || f.fact.trim().length < 15 ||
+          !f.source || !f.source.trim() ||
+          !/^https?:\/\//.test(f.url || ''));
+        return { pass: bad.length === 0, score: 1 - bad.length / d.findings.length,
+                 reason: bad.length ? `${bad.length} finding(s) missing fact/source/url` : 'all findings citable' };
+
+    # ---------- source-specific citation rules ----------
+    - type: javascript
+      metric: citations
+      value: |
+        const v = context.vars.agent_output;
+        const d = typeof v === 'string' ? JSON.parse(v) : v;
+        const a = context.vars.agent;
+        const rule = {
+          atlassian: f => /atlassian\.net\/wiki/.test(f.url),
+          jira:      f => /atlassian\.net\/browse\/[A-Z]+-\d+/.test(f.url),
+          github:    f => /github\.com/.test(f.url) || f.section === 'References',
+          testrail:  f => {
+            const m = (f.url || '').match(/testrail\.io\/.*cases\/view\/(\d+)/);
+            return !!m && f.fact.includes(`C${m[1]}`);   // fact's case ID must match its link
+          },
+          documents: f => f.location !== null && f.location !== undefined && `${f.location}`.trim() !== '',
+        }[a];
+        if (!rule) return { pass: false, score: 0, reason: `no rule for agent ${a}` };
+        const bad = d.findings.filter(f => !rule(f));
+        return { pass: bad.length === 0, score: 1 - bad.length / d.findings.length,
+                 reason: bad.length ? `${bad.length} finding(s) break the ${a} citation rule, e.g. ${bad[0].url}` : `all ${a} citations valid` };
+
+    # ---------- structure: sections and duplicates ----------
+    - type: javascript
+      metric: structure
+      value: |
+        const v = context.vars.agent_output;
+        const d = typeof v === 'string' ? JSON.parse(v) : v;
+        const allowed = ['Purpose', 'Key Features', 'Architecture', 'Use Cases and Test Cases',
+                         'Tech Stack', 'API Reference', 'API Endpoints', 'References'];
+        const bad = d.findings.filter(f => !allowed.includes(f.section));
+        return { pass: bad.length === 0, score: 1 - bad.length / d.findings.length,
+                 reason: bad.length ? `unknown section(s): ${[...new Set(bad.map(f => f.section))].join(', ')}` : 'all sections valid' };
+
+    - type: javascript
+      metric: structure
+      value: |
+        const v = context.vars.agent_output;
+        const d = typeof v === 'string' ? JSON.parse(v) : v;
+        const facts = d.findings.map(f => f.fact.trim().toLowerCase());
+        const dupes = facts.length - new Set(facts).size;
+        return { pass: dupes === 0, score: dupes === 0 ? 1 : 0,
+                 reason: dupes ? `${dupes} duplicate finding(s)` : 'no duplicates' };
+
+    # ---------- LLM-as-judge: is each finding well-formed and in the right section? ----------
+    - type: llm-rubric
+      metric: quality
+      value: >
+        You are reviewing the output of the "{{agent}}" agent in a documentation pipeline.
+        Each finding has a section, a fact, a source and a url.
+        Pass only if ALL of these hold:
+        (1) every fact is placed in the correct section (e.g. a framework belongs in Tech Stack,
+        a test case in Use Cases and Test Cases, a repo link in References);
+        (2) every fact is a specific, self-contained statement, not vague, speculative or filler;
+        (3) no two facts say the same thing in different words;
+        (4) the source and url plausibly match what the fact claims.
+        If any finding fails, name it and the reason.
+        Agent output: {{ agent_output | dump }}
+
+tests:
+  # sample1: QuickBite (Confluence + Jira)
+  - description: "[atlassian] QuickBite Confluence findings"
+    vars:
+      agent: atlassian
+      agent_output: file://fixtures/sample1/atlassian.json
+  - description: "[jira] QuickBite Jira findings"
+    vars:
+      agent: jira
+      agent_output: file://fixtures/sample1/jira.json
+
+  # sample2: ClaimFlow (GitHub + TestRail)
+  - description: "[github] ClaimFlow repo findings"
+    vars:
+      agent: github
+      agent_output: file://fixtures/sample2/github.json
+  - description: "[testrail] ClaimFlow test case findings"
+    vars:
+      agent: testrail
+      agent_output: file://fixtures/sample2/testrail.json
+
+  # sample3: research paper PDF
+  - description: "[documents] research paper findings"
+    vars:
+      agent: documents
+      agent_output: file://fixtures/sample3/documents.json

@@ -16,22 +16,31 @@ defaultTest:
       config:
         temperature: 0
   assert:
+    # ---------- structure ----------
     - type: is-json
       metric: structure
     - type: javascript
       metric: structure
-      value: JSON.parse(output).text.trim().length > 50
+      value: |
+        const t = JSON.parse(output).text.trim();
+        return t.length > 50 || /No information found/i.test(t);
     - type: javascript
       metric: structure
       value: "!/^#/m.test(JSON.parse(output).text)"
+
+    # ---------- citations ----------
     - type: javascript
       metric: citations
-      value: /\[\d+\]/.test(JSON.parse(output).text)
+      value: |
+        const t = JSON.parse(output).text;
+        return /\[\d+\]/.test(t) || /No information found/i.test(t);
     - type: javascript
       metric: citations
       value: |
         const used = [...JSON.parse(output).text.matchAll(/\[(\d+)\]/g)].map(m => m[1]);
         return used.every(n => context.vars.facts.includes(`[${n}]`));
+
+    # ---------- faithfulness (LLM-as-judge, different model from the writer) ----------
     - type: llm-rubric
       metric: faithfulness
       value: >
@@ -40,7 +49,7 @@ defaultTest:
         Facts: {{facts}}
 
 tests:
-  # ---------- sample1: Confluence + Jira ----------
+  # ---------- sample1: Confluence + Jira (QuickBite) ----------
   - description: "[sample1] Purpose"
     vars:
       request: Technical documentation for QuickBite v2.4 Release
@@ -67,7 +76,7 @@ tests:
       section: Tech Stack
       facts: file://fixtures/sample1/facts_tech_stack.txt
 
-  # ---------- sample2: GitHub + TestRail ----------
+  # ---------- sample2: GitHub + TestRail (ClaimFlow) ----------
   - description: "[sample2] Purpose"
     vars:
       request: Technical documentation for ClaimFlow
@@ -94,7 +103,7 @@ tests:
       section: Tech Stack
       facts: file://fixtures/sample2/facts_tech_stack.txt
 
-  # ---------- sample3: Documents (PDF) ----------
+  # ---------- sample3: Documents (research paper PDF) ----------
   - description: "[sample3] Purpose"
     vars:
       request: Technical documentation for the research paper
@@ -110,9 +119,22 @@ tests:
       request: Technical documentation for the research paper
       section: Architecture
       facts: file://fixtures/sample3/facts_architecture.txt
- 
   - description: "[sample3] Tech Stack"
     vars:
       request: Technical documentation for the research paper
       section: Tech Stack
       facts: file://fixtures/sample3/facts_tech_stack.txt
+
+  # ---------- no evidence: the writer must not invent content ----------
+  - description: "[sample3] Use Cases and Test Cases - no evidence"
+    vars:
+      request: Technical documentation for the research paper
+      section: Use Cases and Test Cases
+      facts: "No facts were found for this section."
+    assert:
+      - type: icontains
+        metric: no_hallucination
+        value: "No information found"
+      - type: javascript
+        metric: no_hallucination
+        value: "!/\\[\\d+\\]/.test(JSON.parse(output).text)"
