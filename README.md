@@ -40,10 +40,15 @@ Flow
 
 ## 4.Agents
 Agent	                 Source	                             Access                                    	       What it extracts
+
 Atlassian	      Confluence pages	                    Atlassian MCP	                                 Purpose, features, design decisions
+
 GitHub	      Repos, README, gists	                GitHub MCP server	                             Tech stack, structure, API/Swagger links
+
 Jira	            Issues, epics           	          Atlassian MCP	                                 Scope, use cases, status
+
 TestRail	           Test cases	                   Custom TestRail MCP	                               Test coverage, test cases
+
 Documents   	Uploaded PDF/DOC/XLSX/CSV	         Custom Documents MCP + Qdrant	                  Retrieved chunks with page-number citations
 
 
