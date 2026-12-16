@@ -54,16 +54,16 @@ Documents   	Uploaded PDF/DOC/XLSX/CSV	         Custom Documents MCP + Qdrant	  
 
 ## 5.Output Template
 
-	Section                 	                       Content
-1	Purpose         	                      What the product/feature is and why it exists
+	Section                 	                                                          Content
+1	Purpose         	                                               What the product/feature is and why it exists
 
-2	Key Features	                          Main capabilities
+2	Key Features	                                                             Main capabilities
 
-3	Use Cases & Test Cases              	  User scenarios mapped to test coverage
+3	Use Cases & Test Cases              	                                User scenarios mapped to test coverage
 
-4	Tech Stack	                            Languages, frameworks, infrastructure
+4	Tech Stack	                                                                Languages, frameworks, infrastructure
 
-5	References	                            Git repo, Swagger/API links, source pages
+5	References	                                                               Git repo, Swagger/API links, source pages
 
 
 ## 6. Key Engineering Decisions
