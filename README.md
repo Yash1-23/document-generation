@@ -52,19 +52,17 @@ TestRail	           Test cases	                   Custom TestRail MCP	          
 Documents   	Uploaded PDF/DOC/XLSX/CSV	         Custom Documents MCP + Qdrant	                  Retrieved chunks with page-number citations
 
 
-## 5.Output Template
-  section                                                                            content
-   
-1	Purpose         	                                               What the product/feature is and why it exists
+##
 
-2	Key Features	                                                             Main capabilities
-
-3	Use Cases & Test Cases              	                                User scenarios mapped to test coverage
-
-4	Tech Stack	                                                                Languages, frameworks, infrastructure
-
-5	References	                                                               Git repo, Swagger/API links, source pages
-
+| S.No. | Section | Description |
+|-------|---------|-------------|
+| 1 | Purpose | Explains what the product or feature does and why it exists. |
+| 2 | Key Features | Highlights the main capabilities and functionalities. |
+| 3 | Architecture | Describes system components, architecture diagrams, and how they interact. |
+| 4 | Use Cases & Test Cases | Maps user scenarios to corresponding test cases and expected results. |
+| 5 | Tech Stack | Lists programming languages, frameworks, libraries, tools, and infrastructure. |
+| 6 | API Reference | Documents API endpoints, request/response details, and Swagger documentation. |
+| 7 | References | Provides Git repository links, Swagger/API URLs, and relevant source documentation. |
 
 ## 6. Key Engineering Decisions
 One agent per source — keeps each prompt small and focused; failures are isolated to one agent instead of breaking the whole run.
