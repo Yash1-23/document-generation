@@ -87,16 +87,45 @@ Free-tier friendly — built to run without paid LLM subscriptions.
 
 ## 7. Evaluation & Observability
 
-promptfoo — prompts are versioned and evaluated; prompt changes are checked before being committed.
+**promptfoo:** prompts are versioned in the repo and evaluated by two gates that run in
+GitHub Actions on every pull request that changes a prompt, an agent or an eval.
 
-What is tested	                     Test cases	                                    Pass rate
-All template sections present	     __	                                                  __ %
-Every claim has a citation	__	__ %
-"No information found" when no evidence (no hallucination)	__	__ %
-Findings match the source (LLM-as-judge)	__	__ %
-Overall	__	__ %
-LangSmith — full traces of every agent run: tool calls, LLM calls, latency and token usage.
+### Writer gate: Orchestrator 2 
 
+| What is tested     |                  Test cases |                    Pass rate |
+|---|---|---|
+| Structure: valid JSON, section length, no stray headings | 14 | 100% |
+
+| Every claim has a citation, and every citation maps to a real fact | 14 | 100% |
+
+| "No information found" when there is no evidence (no hallucination) | 1 | 100% |
+
+| Output matches the facts: faithfulness (LLM-as-judge) | 14 | 100% |
+
+| **Overall** | **14 tests / 84 checks** | **100%** |
+
+Judge: Groq gpt-oss-120b, temperature 0, a different model family from the Gemini writer.
+The gate also caught a real regression: an edit that removed the writer's JSON output
+instruction failed every test on `is-json` before reaching the app.
+
+
+### Agent gate: all 5 agents 
+
+| Agent | Deterministic checks | LLM-as-judge quality (threshold 0.8) |
+|---|---|---|
+| GitHub | 6/6 |        Pass |
+
+| TestRail | 6/6 | 1.00 |
+
+| Documents | 6/6 | Pass |
+
+| Jira | 6/6 | 0.95 (21/22 findings) |
+
+| Atlassian | 6/6 | 0.87 (34/39 findings) |
+
+| **Overall** | **30/30 (100%)** | **5/5 agents ≥ 0.8** |
+
+**LangSmith:** full traces of every agent run, including tool calls, LLM calls, latency and token usage.
 
 ## 8. Tech Stack
 
@@ -228,7 +257,7 @@ When running outside Docker, point services at localhost instead of Docker servi
 
 ## Evaluation
 bash
-# from the project root
+from the project root
 npx promptfoo eval -c evals/promptfooconfig.yaml --env-file .env
 npx promptfoo view                  # open results in the browser
 The writer gate needs GOOGLE_API_KEY (writer) and GROQ_API_KEY (grader) in .env.
