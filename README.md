@@ -53,8 +53,8 @@ Documents   	Uploaded PDF/DOC/XLSX/CSV	         Custom Documents MCP + Qdrant	  
 
 
 ## 5.Output Template
-
-	Section                 	                                                          Content
+  section                                                                            content
+   
 1	Purpose         	                                               What the product/feature is and why it exists
 
 2	Key Features	                                                             Main capabilities
