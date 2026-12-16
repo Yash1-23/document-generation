@@ -63,16 +63,25 @@ Documents   	Uploaded PDF/DOC/XLSX/CSV	         Custom Documents MCP + Qdrant	  
 
 ## 6. Key Engineering Decisions
 One agent per source — keeps each prompt small and focused; failures are isolated to one agent instead of breaking the whole run.
+
 MCP for tool access — agents don't hard-code API calls; adding a new source means adding an MCP server and an agent, not rewriting the orchestrator.
+
 A2A between agents — agents run as independent services, so they can be scaled, restarted or replaced separately.
+
 Two orchestrators — separating dispatching from writing keeps routing logic deterministic and the writing step testable.
+
 Per-agent reports — in one merged document you can't tell who found what; separate reports make the output auditable.
+
 Model provenance — each document ends with a "How this document was generated" block: timestamp, writer model, and for every agent its model, number of reasoning steps and number of findings.
+
 No evidence, no content — if no source supports a section, the composer writes "No information found in the provided sources" instead of inventing content.
+
 Model per agent — each agent can use a different LLM (Groq gpt-oss-20b / gpt-oss-120b, Gemini Flash-Lite, Qwen), so light agents use small fast models and the writer uses a stronger one — and the load is spread across free-tier rate limits.
+
 Free-tier friendly — built to run without paid LLM subscriptions.
 
 ## 7. Evaluation & Observability
+
 promptfoo — prompts are versioned and evaluated; prompt changes are checked before being committed.
 
 What is tested	                     Test cases	                                    Pass rate
