@@ -13,3 +13,6 @@ Rules:
   mention both with their citations, and list the disagreement in "conflicts".
 - If the facts are empty or say no facts were found, return exactly:
   {"text": "No information found in the provided sources.", "conflicts": []}
+
+Return ONLY a JSON object in exactly this shape (no markdown fences):
+{"text": "...markdown with [n] citations...", "conflicts": ["...", "..."]}
