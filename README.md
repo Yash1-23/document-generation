@@ -52,7 +52,7 @@ TestRail	           Test cases	                   Custom TestRail MCP	          
 Documents   	Uploaded PDF/DOC/XLSX/CSV	         Custom Documents MCP + Qdrant	                  Retrieved chunks with page-number citations
 
 
-## Output Template
+## 5.Output Template
 
 | S.No. | Section | Description |
 |-------|---------|-------------|
