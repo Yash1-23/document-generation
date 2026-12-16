@@ -135,8 +135,10 @@ The gate also caught a real regression: an edit that removed the writer's JSON o
 ```text
 document-generation/
 ├── src/docgen/
-│   ├── a2a_agents/  # 5 A2A agent services
-│   └── mcp_clients/       # MCP servers (GitHub, TestRail, Documents)
+│   ├── a2a_agents/        # 5 A2A agent services
+│   ├── mcp_clients/       # MCP servers (GitHub, TestRail, Documents)
+│   ├── agents/            # 5 LangGraph agents (extraction prompts)
+│   └── prompts/           # Shared prompts: section_writer.txt, section_rules.txt
 ├── ui/app.py              # Streamlit front end
 ├── evals/                 # promptfoo evaluation configs
 ├── config/                # configuration
@@ -241,6 +243,7 @@ From the project root:
 
 ```bash
 npx promptfoo eval -c evals/promptfooconfig.yaml --env-file .env
+npx promptfoo eval -c evals/agents_promptfooconfig.yaml --env-file .env
 npx promptfoo view                  # open results in the browser
 ```
 
@@ -273,7 +276,9 @@ Agent: testrail (gemini-3.5-flash-lite, 8 steps, 7 findings)
 
 Agent: atlassian (qwen/qwen3.8-27b, 6 steps, 46 findings)
 
-Every statement in the document carries a citation like [3] that links to the Jira ticket, Confluence page, TestRail case or PDF page it came from.
+Each agent runs on a different model, chosen per agent to spread load across free-tier limits.
+Every statement carries a citation like `[3]` that links to the Confluence page, Jira ticket,
+GitHub file or TestRail case it came from.
 
 <img width="2766" height="1598" alt="Screenshot 2026-12-16 000544" src="https://github.com/user-attachments/assets/26fc0002-ee30-4a8e-b048-51d2f484adb2" />
 
