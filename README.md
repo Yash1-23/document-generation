@@ -210,6 +210,7 @@ docker run -p 6333:6333 qdrant/qdrant
 ### 2. MCP servers
 
 ```bash
+uv run python -m docgen.mcp_clients.atlassian_mcp_server  # remote hosted by Atlassian
 uv run python -m docgen.mcp_clients.github_mcp_server     # :8002
 uv run python -m docgen.mcp_clients.testrail_mcp_server   # :8003
 uv run python -m docgen.mcp_clients.documents_server      # :8005
