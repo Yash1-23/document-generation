@@ -281,6 +281,5 @@ Each agent runs on a different model, chosen per agent to spread load across fre
 Every statement carries a citation like `[3]` that links to the Confluence page, Jira ticket,
 GitHub file or TestRail case it came from.
 
-<img width="2766" height="1598" alt="Screenshot 2026-12-16 000544" src="https://github.com/user-attachments/assets/26fc0002-ee30-4a8e-b048-51d2f484adb2" />
-
-<img width="2856" height="1424" alt="Screenshot 2026-12-16 000601" src="https://github.com/user-attachments/assets/ebeec3bb-d5fd-4824-a724-971cc4c08711" />
+<img width="2826" height="1536" alt="Screenshot 2026-12-17 191500" src="https://github.com/user-attachments/assets/810e4e76-5b06-4858-a77c-342b96b7f6c6" />
+<img width="2852" height="1536" alt="Screenshot 2026-12-17 191519" src="https://github.com/user-attachments/assets/3dbdacea-ca34-4a1c-af6f-2217f8bce9ee" />
