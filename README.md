@@ -28,7 +28,7 @@ Every document records which agent found what and which model generated it, so t
 
 **How it works:**
 
-- From links & files — paste Confluence/GitHub/Jira links and upload PDFs/docs
+- From links & files — paste Confluence/GitHub/Testrail/Jira links and upload PDFs/docs
 
 ## 3. Architecture
 
