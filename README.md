@@ -49,7 +49,7 @@ Every document records which agent found what and which model generated it, so t
 | Atlassian | Confluence pages | Atlassian MCP | Purpose, features, design decisions |
 | GitHub | Repos, README, gists | GitHub MCP server | Tech stack, structure, API/Swagger links |
 | Jira | Issues, epics | Atlassian MCP | Scope, use cases, status |
-| TestRail | Test cases | Custom TestRail MCP | Test coverage, test cases |
+| TestRail | Test cases | TestRail MCP | Test coverage, test cases |
 | Documents | Uploaded PDF/DOC/XLSX/CSV | Custom Documents MCP + Qdrant | Retrieved chunks with page-number citations |
 
 ## 5. Output Template
