@@ -43,14 +43,13 @@ Every document records which agent found what and which model generated it, so t
 5. Orchestrator 2 writes the final document into the template and saves a separate report per agent, so you can see exactly what each source contributed.
 
 ## 4. Agents
-
-| Agent | Source | Access | What it extracts |
-|---|---|---|---|
-| Atlassian | Confluence pages | Atlassian MCP | Purpose, features, design decisions |
-| GitHub | Repos, README, gists | GitHub MCP server | Tech stack, structure, API/Swagger links |
-| Jira | Issues, epics | Atlassian MCP | Scope, use cases, status |
-| TestRail | Test cases | TestRail MCP | Test coverage, test cases |
-| Documents | Uploaded PDF/DOC/XLSX/CSV | Custom Documents MCP + Qdrant | Retrieved chunks with page-number citations |
+    Agent         Source                       Access                             What it extracts
+ 
+| Atlassian | Confluence pages | Atlassian MCP (official, remote) | Purpose, features, design decisions |
+| GitHub | Repos, README, gists | GitHub MCP (custom FastMCP server) | Tech stack, structure, API/Swagger links |
+| Jira | Issues, epics | Atlassian MCP (official, remote) | Scope, use cases, status |
+| TestRail | Test cases | TestRail MCP (custom FastMCP server) | Test coverage, test cases |
+| Documents | Uploaded PDF/DOCX | Documents MCP (custom FastMCP server) + Qdrant | Retrieved chunks with page-number citations |
 
 ## 5. Output Template
 
