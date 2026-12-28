@@ -1,4 +1,4 @@
-# Document Generation -- Multi-Agent Technical Documentation System
+# Document Generation - Multi-Agent Technical Documentation System
 
 Turn scattered engineering knowledge — Confluence pages, GitHub repos, Jira tickets, TestRail cases and uploaded files — into a structured, source-cited technical document in minutes.
 
