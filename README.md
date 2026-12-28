@@ -16,7 +16,7 @@ Before an engineer can write a release doc, onboarding guide or feature spec, th
 - Code and README in GitHub
 - Tickets and scope in Jira
 - Test cases in TestRail
-- PDFs, spreadsheets and docs sitting on someone's laptop
+- PDFs and  word docs sitting on someone's laptop
 
 Pulling this together manually is slow, inconsistent and hard to verify — you can't tell which statement came from which source.
 
@@ -38,7 +38,7 @@ Every document records which agent found what and which model generated it, so t
 
 1. User submits sources in the Streamlit UI.
 2. Orchestrator 1 routes each source to the right agent over A2A.
-3. 5 agents run in parallel (fan-out). Each is a LangGraph ReAct agent with one goal, calling tools on its own MCP server.
+3. 5 agents run in parallel (fan-out). Each is a LangGraph ReAct agent with one goal that reads its source through MCP. GitHub, Jira, TestRail and Documents use a ReAct tool-calling loop; Confluence uses a fixed fetch → extract workflow.
 4. Agents return structured findings (fan-in).
 5. Orchestrator 2 writes the final document into the template and saves a separate report per agent, so you can see exactly what each source contributed.
 
@@ -86,32 +86,39 @@ Every document records which agent found what and which model generated it, so t
 
 ## 7. Evaluation & Observability
 
-**promptfoo:** prompts are versioned in the repo and evaluated by two gates that run in GitHub Actions on every pull request that changes a prompt, an agent or an eval.
+**promptfoo:** prompts are versioned in the repo. Two gates are configured in GitHub Actions for pull requests that change a shared prompt or an eval. The agent gate there checks saved outputs; the live eval below runs the agents fresh.
 
-### Writer gate: Orchestrator 2
+### Writer gate: Orchestrator 2 (last recorded run: 14 Dec 2026)
 
-| What is tested | Test cases | Pass rate |
-|---|---:|---:|
-| Structure: valid JSON, section length, no stray headings | 14 | 100% |
-| Every claim has a citation, and every citation maps to a real fact | 14 | 100% |
-| "No information found" when there is no evidence (no hallucination) | 1 | 100% |
-| Output matches the facts: faithfulness (LLM-as-judge) | 14 | 100% |
-| **Overall** | **14 tests / 84 checks** | **100%** |
+| What is tested | Checks passed |
+|---|---:|
+| Valid JSON, minimum length, no stray headings | 42/42 |
+| Section is cited, and every citation number exists in the facts | 28/28 |
+| Faithfulness to the supplied facts (LLM-as-judge) | 14/14 |
+| **Overall: 14 tests** | **84/84** |
 
 Judge: Groq gpt-oss-120b, temperature 0, a different model family from the Gemini writer.
 
-The gate also caught a real regression: an edit that removed the writer's JSON output instruction failed every test on `is-json` before reaching the app.
+The gate also caught a real regression: an edit that removed the writer's JSON output instruction failed on `is-json` before reaching the app.
 
-### Agent gate: all 5 agents
+### Live agent eval (28 Dec 2026)
 
-| Agent | Deterministic checks | LLM-as-judge quality (threshold 0.8) |
-|---|---:|---:|
-| GitHub | 6/6 | Pass |
-| TestRail | 6/6 | 1.00 |
-| Documents | 6/6 | Pass |
-| Jira | 6/6 | 0.95 (21/22 findings) |
-| Atlassian | 6/6 | 0.87 (34/39 findings) |
-| **Overall** | **30/30 (100%)** | **5/5 agents ≥ 0.8** |
+All 5 agents were run fresh and returned 90 findings.
+
+| Agent | Findings | Rule checks | LLM judge (pass at 0.8 or above) |
+|---|---:|---:|---:|
+| Atlassian | 39 | 6/6 | 0.90 |
+| Jira | 20 | 6/6 | 1.00 |
+| GitHub | 15 | 6/6 | 1.00 |
+| TestRail | 12 | 5/6 | 1.00 |
+| Documents | 4 | 6/6 | 1.00 |
+| **Overall** | **90** | **29/30** | **5/5 pass** |
+
+**What this run found, and what changed:**
+
+- **GitHub** passed every check but returned no Tech Stack findings: it had stopped before reading the dependency files. The graph now checks which tools were called and sends the model back once if a required one is missing. In the first run after the fix, the check triggered and Tech Stack returned 6 findings.
+- **Coverage check** added, so a missing required section now fails the agent gate.
+- **TestRail** cited the right cases, but the rule looked for the case ID in the fact text. It now compares the cited source with the link.
 
 **LangSmith:** full traces of every agent run, including tool calls, LLM calls, latency and token usage.
 
@@ -155,7 +162,6 @@ document-generation/
 ```bash
 git clone https://github.com/Yash1-23/document-generation.git
 cd document-generation
-cp .env.example .env      # fill in your keys
 mkdir -p data output
 docker compose up -d --build
 ```
@@ -207,7 +213,7 @@ Start each service in its own terminal, in this order.
 docker run -p 6333:6333 qdrant/qdrant
 ```
 
-### 2. MCP servers
+### 2. MCP server
 
 ```bash
 uv run python -m docgen.mcp_clients.atlassian_mcp_server   # Atlassian MCP remote hosted by Atlssian ; used by the confulence and jira agents
@@ -278,7 +284,7 @@ Agent: testrail (gemini-3.5-flash-lite, 8 steps, 7 findings)
 Agent: atlassian (qwen/qwen3.8-27b, 6 steps, 46 findings)
 
 Each agent runs on a different model, chosen per agent to spread load across free-tier limits.
-Every statement carries a citation like `[3]` that links to the Confluence page, Jira ticket,
+Statement carries a citation like `[3]` that links to the Confluence page, Jira ticket,
 GitHub file or TestRail case it came from.
 
 <img width="2826" height="1536" alt="Screenshot 2026-12-17 191500" src="https://github.com/user-attachments/assets/810e4e76-5b06-4858-a77c-342b96b7f6c6" />
