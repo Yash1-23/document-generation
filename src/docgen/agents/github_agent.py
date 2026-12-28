@@ -31,7 +31,6 @@ DEFAULT_SECTIONS = ["Purpose", "Key features", "Use cases and test cases", "Tech
 # Section guide: what each section means + which GitHub sources count as evidence.
 # Sections not listed here (e.g. from an uploaded template) get GENERIC_GUIDE.
 SECTION_GUIDE: dict[str, str] = {
-    # --- default template sections ---
     "Purpose": (
         "What the project is and the problem it solves, in 1-3 sentences. "
         "Look at: repo description, README title/intro paragraph, 'description' field in "
@@ -60,7 +59,7 @@ SECTION_GUIDE: dict[str, str] = {
         "Look at: repo URL, homepage field from metadata, documentation links in README, "
         "API spec files (openapi.yaml, swagger.json), LICENSE, gist URLs given in the task."
     ),
-    # --- optional GitHub-specific sections (template can request them) ---
+    #  optional GitHub-specific sections (template can request them) 
     "Project structure": (
         "How the repository is organised. "
         "Look at: get_file_tree output. Describe top-level folders and their role in one line each."
@@ -164,8 +163,16 @@ Do not add, merge or invent facts.
 NUDGE = ("Stop calling tools. Write the research notes now, in exactly the final answer "
          "format from the instructions, using only the tool outputs above.")
 
+# Tools that must run before the agent may finish, per requested section (lower case).
+REQUIRED_TOOLS = {"tech stack": ["get_file_tree", "get_file"]}
 
-# ---------- MCP tools -> LangChain tools (TestRail imports load_mcp_tools from here) ----------
+# Sent once if the model tries to finish before the required tools have run.
+REMIND = ("You are not finished. You have not called: {missing}. "
+          "Call get_file_tree, then get_file on the main dependency file. "
+          "Then write the complete research notes again for ALL sections, including Tech Stack.")
+
+
+# MCP tools -> LangChain tools (TestRail imports load_mcp_tools from here) 
 def _make_tool(url: str, name: str, description: str, schema: dict) -> StructuredTool:
     """Wrap one MCP tool as a LangChain tool. Each call opens a short MCP session.
     Errors are returned to the LLM as JSON instead of crashing the loop."""
@@ -192,7 +199,7 @@ async def load_mcp_tools(url: str) -> list[StructuredTool]:
     ]
 
 
-# ---------- graph ----------
+# graph 
 class State(TypedDict):
     """Graph state: chat history, requested sections, extracted findings, extract token usage."""
     messages: Annotated[list, add_messages]
@@ -244,6 +251,13 @@ def _build_extractor():
     return llm.with_structured_output(GitHubFindings, method=method, include_raw=True)
 
 
+def _missing_tools(messages: list, sections: list[str]) -> list[str]:
+    """Required tools for the requested sections that the model has not called yet."""
+    called = {c["name"] for m in messages if isinstance(m, AIMessage) for c in m.tool_calls}
+    needed = [t for s in sections for t in REQUIRED_TOOLS.get(s.strip().lower(), [])]
+    return [t for t in needed if t not in called]
+
+
 def build_graph(tools: list[StructuredTool]):
     """Build the LangGraph: call_model <-> tools until the model stops, then extract -> END."""
     llm = get_chat("agent", agent=AGENT)
@@ -268,6 +282,17 @@ def build_graph(tools: list[StructuredTool]):
             reason = resp.response_metadata.get("finish_reason")
             print(f"[{AGENT}] empty final answer (finish_reason={reason}), asking for notes")
             resp = await _ask_for_notes(msgs + [HumanMessage(NUDGE)])
+
+        # The prompt asks for these tools, but the model can skip them, so check in code (once).
+        missing = _missing_tools(state["messages"], state["sections"])
+        reminded = any(m.additional_kwargs.get("tool_reminder") for m in state["messages"])
+        if not resp.tool_calls and missing and not reminded:
+            print(f"[{AGENT}] tried to finish without {missing}, sending it back once")
+            reminder = HumanMessage(REMIND.format(missing=", ".join(missing)),
+                                    additional_kwargs={"tool_reminder": True})
+            retry = await llm_with_tools.ainvoke(msgs + [resp, reminder])
+            if retry.tool_calls or _text(retry).strip():
+                return {"messages": [resp, reminder, retry]}
         return {"messages": [resp]}
 
     async def extract(state: State):
@@ -309,7 +334,7 @@ def build_graph(tools: list[StructuredTool]):
     return g.compile()
 
 
-# ---------- entry point ----------
+#  entry point 
 def _clean_findings(raw: list[dict], sections: list[str]) -> list[dict]:
     """Deterministic guardrails after the LLM: keep only findings with an exact template
     section name, a real http(s) URL and a non-empty fact. Logs what was dropped and why."""

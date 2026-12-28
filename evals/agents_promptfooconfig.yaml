@@ -68,7 +68,7 @@ defaultTest:
           github:    f => /github\.com/.test(f.url) || f.section === 'References',
           testrail:  f => {
             const m = (f.url || '').match(/testrail\.io\/.*cases\/view\/(\d+)/);
-            return !!m && f.fact.includes(`C${m[1]}`);   // fact's case ID must match its link
+            return !!m && (f.source || '').trim() === `TestRail C${m[1]}`;   // cited case ID must match its link
           },
           documents: f => f.location !== null && f.location !== undefined && `${f.location}`.trim() !== '',
         }[a];
@@ -100,6 +100,18 @@ defaultTest:
                  reason: dupes ? `${dupes} duplicate finding(s)` : 'no duplicates' };
 
     # ---------- LLM-as-judge: per-finding quality score ----------
+    # coverage: the sections this agent is the main source for must not be missing
+    - type: javascript
+      metric: coverage
+      value: |
+        const v = context.vars.agent_output;
+        const d = typeof v === 'string' ? JSON.parse(v) : v;
+        const need = { github: ['Purpose', 'Key Features', 'Architecture', 'Tech Stack'],
+                       testrail: ['Use Cases and Test Cases'] }[context.vars.agent] || [];
+        const missing = need.filter(s => !(d.findings || []).some(f => f.section === s));
+        return { pass: missing.length === 0, score: need.length ? 1 - missing.length / need.length : 1,
+                 reason: missing.length ? `missing section(s): ${missing.join(', ')}` : 'required sections covered' };
+
     - type: llm-rubric
       metric: quality
       threshold: 0.8
