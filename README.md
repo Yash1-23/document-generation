@@ -88,7 +88,7 @@ Every document records which agent found what and which model generated it, so t
 
 **promptfoo:** prompts are versioned in the repo. Two gates are configured in GitHub Actions for pull requests that change a shared prompt or an eval. The agent gate there checks saved outputs; the live eval below runs the agents fresh.
 
-### Writer gate: Orchestrator 2 (last recorded run: 14 Dec 2026)
+### Writer gate: Orchestrator 2 
 
 | What is tested | Checks passed |
 |---|---:|
@@ -101,7 +101,7 @@ Judge: Groq gpt-oss-120b, temperature 0, a different model family from the Gemin
 
 The gate also caught a real regression: an edit that removed the writer's JSON output instruction failed on `is-json` before reaching the app.
 
-### Live agent eval (28 Dec 2026)
+### Live agent eval 
 
 All 5 agents were run fresh and returned 90 findings.
 
