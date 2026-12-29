@@ -4,6 +4,10 @@ Turn scattered engineering knowledge — Confluence pages, GitHub repos, Jira ti
 
 **Live demo:** http://16.178.238.86:8501/
 
+
+<img width="2826" height="1536" alt="Screenshot 2026-12-17 191500" src="https://github.com/user-attachments/assets/810e4e76-5b06-4858-a77c-342b96b7f6c6" />
+<img width="2852" height="1536" alt="Screenshot 2026-12-17 191519" src="https://github.com/user-attachments/assets/3dbdacea-ca34-4a1c-af6f-2217f8bce9ee" />
+
 **Stack:** LangGraph · MCP (FastMCP) · A2A · Qdrant · Groq · Streamlit · promptfoo · LangSmith · Docker · AWS EC2
 
 ---
@@ -287,5 +291,3 @@ Each agent runs on a different model, chosen per agent to spread load across fre
 Statement carries a citation like `[3]` that links to the Confluence page, Jira ticket,
 GitHub file or TestRail case it came from.
 
-<img width="2826" height="1536" alt="Screenshot 2026-12-17 191500" src="https://github.com/user-attachments/assets/810e4e76-5b06-4858-a77c-342b96b7f6c6" />
-<img width="2852" height="1536" alt="Screenshot 2026-12-17 191519" src="https://github.com/user-attachments/assets/3dbdacea-ca34-4a1c-af6f-2217f8bce9ee" />
